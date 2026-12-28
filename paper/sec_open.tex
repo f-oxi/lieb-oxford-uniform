@@ -1,0 +1,63 @@
+\section{Open problems}
+\label{sec:open}
+
+The strategic position of the present bound is as follows. The ratio between the value of
+$E_{\rm Coul}(\rho_0(n-1))$ for the bcc crystal, $2.769\times10^{-3}$ per particle, and
+our certified constant $c_*=1.0304\times10^{-5}$ is $269$. It decomposes as
+\begin{equation}
+269=127.1\ \text{(crystalline)}\times 2.09\ \text{(gap side)}\times 1.01\ \text{(numerical)} .
+\label{eq:gap269}
+\end{equation}
+The numerical factor is exhausted: the certified value is $99.1\%$ of the non-rigorous
+continuum estimate. The gap-side factor is capped at $+0.67\,c_*$ by
+Proposition~\ref{prop:bathtub}. The crystalline factor is the subject of
+Theorem~\ref{thm:reduce}.
+
+\begin{enumerate}
+\item \emph{Directional covering constant.} Prove a lower bound for $c(S)$ in
+Theorem~\ref{thm:reduce} that is valid for maximal $2t_0$-separated subsets of arbitrary
+configurations. The conversion table of Section~\ref{sec:reduce} gives the payoff:
+$c=\sqrt{2/3}$ would give $455\,c_*$, $c=0.70$ would give $99.5\,c_*$, and
+$c=1/\sqrt3$ would give $12.2\,c_*$. Proposition~\ref{prop:bcc} shows that the hypothesis
+must cover separated sets of density far below $\theta$.
+
+\item \emph{Depth profile and soft gap.} Prove a lower bound for $|G_t|$ or for
+$Q_r=\int(1-n_r)_+^2$ that is nearly sharp for the bcc crystal. The soft gap is $128\,c_*$
+on bcc and $210\,c_*$ on fcc, whereas the hard gap is only $4.8\,c_*$ and $13.8\,c_*$.
+A volume bound alone cannot give more than $+0.67\,c_*$
+(Proposition~\ref{prop:bathtub}).
+
+\item \emph{Extension to general densities.} Prove Conjecture~\ref{conj:ext}. This would
+turn Theorem~\ref{thm:main} into a bound on the full Lieb--Oxford constant,
+$C_{\rm LO}\le C_0-\delta_R$.
+
+\item \emph{The inequality $D_r\ge2|G_r|$ for $r>0$.} If it holds, the gap term in
+\eqref{eq:gapsplit} can be written with the coefficient $1/(2\pi)$ instead of $1/(4\pi)$,
+which doubles the hard-gap contribution.
+\end{enumerate}
+
+\begin{remark}[the naive generalization of Lemma~\ref{lem:P} fails]
+\label{rem:counter}
+If the threshold $1$ in \eqref{eq:lemP} is replaced by a varying threshold $\beta$, the
+inequality
+\[
+\sum_{i<j}\big(a_i+a_j-\beta\big)_+^2
+\ \le\
+\Big(\sum_i a_i-\beta\Big)_+^2
+\]
+is false for $a_i\in[0,1]$: with three variables equal to $1$ it reads
+$3(2-\beta)^2\le(3-\beta)^2$, which fails for every $\beta<0.634$. This is one reason why
+part (b) of Conjecture~\ref{conj:ext} is not immediate.
+\end{remark}
+
+\begin{remark}[known numerical deviations]
+\label{rem:deviations}
+The following deviations are known and are not corrected in the numbers quoted above.
+Grid evaluations of $R$ underestimate it by $6$--$7\%$, because $\nabla(V-p)$ jumps across
+cell boundaries. The trapezoidal rule in the scale variable used for the gap-side table has
+an error of $1.4\%$ (bcc), $2.3\%$ (fcc) and $3.3\%$ (sc), and
+$\frac{1}{2\pi}\int r|G_r|\,dr$ differs from $\frac{1}{4\pi}M_G$ by $3.2\%$. The
+Delaunay decomposition of a lattice is degenerate, so the notion of a deep cell volume is
+not unique. None of these affects the certified constant $c_*$, which is computed by
+Theorem~\ref{thm:J}.
+\end{remark}

@@ -1,0 +1,190 @@
+\section{Negative results}
+\label{sec:negative}
+
+\subsection{The tail bound is the infimum at every scale}
+
+Proposition~\ref{prop:tail} is optimal as a pointwise bound on $P(t)$.
+
+\begin{proposition}[$\varepsilon$-dimer family]
+\label{prop:turan}
+Let $t_0\in(\theta^{1/3},1]$. For every $n\ge 1$ there is a periodic configuration
+$X_n$ at density $1$ with
+\begin{equation}
+\frac{P_n(t_0)}{N_n}
+=1-\frac{\theta}{\big(t_0(1+\delta_n)\big)^3},
+\qquad
+\delta_n=\frac{d_n}{2t_0}-1>0,
+\qquad
+\delta_n\longrightarrow 0 ,
+\label{eq:dimer}
+\end{equation}
+where $d_n$ is the nearest-neighbour distance of an fcc lattice with $n^3$ conventional
+cells. Consequently
+\begin{equation}
+\inf_{X}\frac{P(t_0)}{N}=1-\theta t_0^{-3},
+\label{eq:inf}
+\end{equation}
+where the infimum is over all periodic configurations at density $1$; it is attained for
+$t_0=\theta^{1/3}$ by the fcc crystal and is not attained for $t_0>\theta^{1/3}$.
+\end{proposition}
+
+\begin{proof}
+Let $L=(NV_1)^{1/3}$ and $a=L/n$, so that the fcc lattice with $n^3$ conventional cells
+has $c_0=4n^3$ points and nearest-neighbour distance $d_n=a/\sqrt2$. Choose
+$N=\lceil c_0t_0^3/\theta\rceil+1$, so that
+\[
+c_0=\frac{\theta N}{\big(t_0(1+\delta_n)\big)^3},
+\qquad
+\delta_n=\frac{d_n}{2t_0}-1>0 .
+\]
+Add to $c_2=N-c_0$ of the lattice points a satellite
+\[
+y=x+\rho v,\qquad \rho=\frac{t_0\delta_n}{2},
+\]
+where $v$ is any unit vector. In the periodic minimal-image metric,
+\begin{align*}
+\text{representative--representative:}&\quad \ge d_n=2t_0(1+\delta_n)>2t_0,\\
+\text{satellite--representative (not paired):}&\quad \ge d_n-\rho
+=2t_0\big(1+\tfrac34\delta_n\big)\ge 2t_0,\\
+\text{satellite--satellite:}&\quad \ge d_n-2\rho
+=2t_0\big(1+\tfrac12\delta_n\big)\ge 2t_0,\\
+\text{dimer:}&\quad \rho=\frac{t_0\delta_n}{2}<2t_0 .
+\end{align*}
+Hence the graph $G_{t_0}$ has exactly $c_2$ edges, all of them dimers, and
+\[
+P_n(t_0)=c_2=N\Big(1-\frac{\theta}{(t_0(1+\delta_n))^3}\Big).
+\]
+Finally, $\delta_n\to0$ because $c_2/c_0\to0$ as $n\to\infty$, and
+$\delta_n\sim\theta c_2/(3c_0t_0^3)$.
+\end{proof}
+
+\begin{remark}[the relaxation is already optimal]
+\label{rem:LPopt}
+Let $F\ge 0$ be decreasing with $F(1)=0$, and suppose only that $P\ge B$ pointwise with
+$P(0)=B(0)=0$. Then the layer-cake identity gives
+\[
+\int_0^1 F\,dP=\int_0^1 P(t)\big(-F'(t)\big)\,dt
+\ \ge\ \int_0^1 B(t)\big(-F'(t)\big)\,dt=\int_0^1 F\,dB .
+\]
+Thus $\frac1N\int F\,dB=c_*$ is already the optimum of the relaxation that uses only the
+tail bound. Any improvement of Corollary~\ref{cor:LP} must use information about $P$ that
+is not of the form $P(t)\ge B(t)$.
+\end{remark}
+
+\begin{remark}[no configuration is extremal at all scales]
+\label{rem:multiscale}
+The family of Proposition~\ref{prop:turan} is extremal at a single scale only. At
+$t_0=0.96$ with $n=8$, the same configuration has $P(t)/N=0.1634=c_2/N$ for all
+$t\le t_0$, and $P(t)/N=7.345$ for $t>t_0(1+\delta)$, whereas the tail bound is $0.2595$:
+the profile jumps by a factor $28$ across the scale $t_0$. The fcc crystal, which is the
+low-energy configuration, has $P(t)/N=6$ for every $t\in(\theta^{1/3},1]$, which is $23$
+times the tail bound at $t=1$ and more at smaller $t$. The $127$-fold gap between $c_*$ and the pair sum of the crystal is
+therefore a genuine crystalline difficulty and not a defect of the tail bound.
+\end{remark}
+
+\begin{remark}[the dimer family is not a threat to the energy bound]
+\label{rem:dimerenergy}
+All dimers of the family have $h=\rho/2\approx0$, and \eqref{eq:crude} gives
+$F(h)\ge(1-2h)^5/30$. At $t_0=1$ all other pairs have $h>1$ and contribute nothing, so
+\[
+\frac{1}{N}\sum_{i<j}F(h_{ij})
+=\frac{c_2}{N}F\Big(\frac{\rho}{2}\Big)
+\ \ge\ \frac{1-\theta}{30}=8.6507\times10^{-3},
+\]
+which is $840\,c_*$ and $3.1$ times the Coulomb energy of the bcc crystal. Thus the
+configurations that make the tail bound sharp are far from extremal for the energy.
+\end{remark}
+
+\subsection{The scale-space diagonal term}
+
+Write $D_r=\int(n_r-1)^2$. With $A_r=\int\alpha_r^2$ and
+$C_r(d)=(\alpha_r*\alpha_r)(d)$ one has the exact identity
+\begin{equation}
+D_r=N\big(A_r-V_1\big)+2\sum_{i<j}C_r(2h_{ij}),
+\qquad
+\int\alpha_r=V_1 .
+\label{eq:diag}
+\end{equation}
+The diagonal term $A_r-V_1$ is negative, and must be compensated by the pairs. Using
+$C_r(2t)\ge0$ decreasing in $t$ and the tail bound,
+\begin{equation}
+\frac{D_r}{N}\ \ge\ \Phi(r):=
+\big(A_r-V_1\big)+6\theta\int_{\theta^{1/3}}^{1+r}C_r(2t)\,t^{-4}\,dt .
+\label{eq:Phi}
+\end{equation}
+
+\begin{remark}[numerical evaluation]
+\label{prop:diag}
+Numerically, the function $\Phi$ is positive only for $r<r_0=3.2729\times10^{-3}$, and
+\begin{equation}
+\frac{1}{2\pi}\int_0^{r_0} r\,\Phi(r)\,dr=2.89\times10^{-9}
+=3\times10^{-4}\,c_* .
+\label{eq:diagbound}
+\end{equation}
+Adding the constraint $D_r\ge0$ to the linear program does not change its optimum.
+\end{remark}
+
+\begin{proof}
+The first statement is a direct evaluation of \eqref{eq:Phi}; the values of $\Phi$ at
+$r=10^{-4},10^{-3},3\times10^{-3},10^{-2},0.1,0.3,1,R_{\max}$ are
+$+1.025\times10^{-2}$, $+7.343\times10^{-3}$, $+8.81\times10^{-4}$,
+$-2.172\times10^{-2}$, $-3.095\times10^{-1}$, $-9.267\times10^{-1}$, $-2.673$,
+$-3.080$. For the second statement, the constraint $D_r\ge0$ is equivalent to
+$\int C_r(2t)\,dP(t)\ge N(V_1-A_r)/2$. It can be satisfied at no cost in the objective by
+pairs with $h\ge1$, which contribute $0$ to $\int F\,dP$ but have $C_r(2)>0$: the
+required number of such pairs per particle is
+$(V_1-A_r)/(2C_r(2))=54.8,20.7,12.6,10.0,9.77$ at
+$r=0.1,0.3,0.6,1,R_{\max}$, while the available number is $(N-1)/2-P(1)/N\sim N/2$.
+\end{proof}
+
+\subsection{The Voronoi-cell volume bridge}
+
+Let $V_i$ be the Voronoi cell of $x_i$ and $\beta_i=(|V_i|/V_1)^{1/3}$.
+
+\begin{proposition}
+\label{prop:voronoi}
+One has $V_i\setminus B_1(x_i)\subset G$, and, writing $\rho(u)$ for the radial function
+of $V_i$,
+\begin{equation}
+\int_{V_i\setminus B_1(x_i)}\big(|y-x_i|-1\big)^2\,dy
+=\int_{S^2}\Phi\big(\rho(u)\big)\,d\omega
+\ \ge\ 4\pi\,\Phi(\beta_i),
+\label{eq:bathtubcell}
+\end{equation}
+where $\Phi(\beta)=\beta^5/5-\beta^4/2+\beta^3/3-1/30$ for $\beta\ge1$ and
+$\Phi(\beta)=0$ for $\beta\le1$. Consequently, combining the two-point bound for $D_r^+$ with \eqref{eq:gapsplit},
+\begin{equation}
+E_{\rm Coul}\big(\rho_0(n-1)\big)
+\ \ge\
+c_*^{\rm Tur\acute an}N+\sum_i\Phi(\beta_i),
+\qquad
+\sum_i\beta_i^3=N .
+\label{eq:bridge}
+\end{equation}
+The infimum of the right-hand side over all $(\beta_i)$ is $c_*^{\rm Tur\acute an}N$: it is
+attained at $\beta_i\equiv1$, where the correction term vanishes. Since $\beta_i\equiv1$
+is realized by the sc, bcc and fcc lattices at density $1$, the volume bridge gives no
+unconditional improvement.
+\end{proposition}
+
+\begin{proof}
+If $y\in V_i$ and $|y-x_i|>1$, then $|y-x_j|\ge|y-x_i|>1$ for all $j$, so $y\in G$. For
+\eqref{eq:bathtubcell}, the function $g(q)=\Phi(q^{1/3})$ satisfies
+$g'(q)=(q^{1/3}-1)^2/3$ and $g''(q)=2(q^{1/3}-1)/(9q^{2/3})\ge0$ for $q\ge1$, while
+$g\equiv0$ for $q\le1$, so Jensen's inequality on $S^2$ gives the bound, using
+$|V_i|=\frac13\int_{S^2}\rho^3\,d\omega$. Summing \eqref{eq:bathtubcell} over $i$ gives
+$\frac{1}{4\pi}M_G\ge\sum_i\Phi(\beta_i)$, and \eqref{eq:gapsplit} together with the
+two-point bound applied to $D_r^+$ gives
+$E_{\rm Coul}\ge\sum_{i<j}F(h_{ij})+\frac{1}{4\pi}M_G
+\ge c_*^{\rm Tur\acute an}N+\sum_i\Phi(\beta_i)$, which is \eqref{eq:bridge}. The infimum
+statement follows because $\Phi(\beta)\ge0$ with equality for $\beta\le1$.
+\end{proof}
+
+\begin{remark}[the energy is in the shape, not the volume]
+\label{rem:shape}
+The bcc Voronoi cell is a truncated octahedron of volume exactly $V_1$, so $\beta=1$ and
+the volume bound gives $\Phi(1)=0$. But its vertices are at distance
+$a\sqrt5/4=1.1359$ from the centre, and the true gap-side integral is
+$\frac{1}{4\pi}\int_{S^2}\Phi(\rho)\,d\omega=5.02\times10^{-5}>0$. The same phenomenon
+occurs for the multiplicity of nearest neighbours, which the cell volume does not see.
+\end{remark}
