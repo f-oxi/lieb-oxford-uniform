@@ -1,7 +1,7 @@
 # A certified decrement below the ion-sphere value for the uniform electron gas
 
 论文《A certified decrement below the ion-sphere value for the uniform electron gas》
-（Lyuguang Zhu，School of Materials Science and Engineering, Wuhan University of Technology）
+（Lyuguang Zhu）
 的配套代码与数据。
 
 预印本：投稿后补上编号（Hexagon）。论文以公开的版本为准。
@@ -81,7 +81,7 @@
 ## English summary
 
 Companion code and data for "A certified decrement below the ion-sphere value for the uniform
-electron gas" (Lyuguang Zhu, Wuhan University of Technology). Preprint identifier to be added
+electron gas" (Lyuguang Zhu). Preprint identifier to be added
 (Hexagon).
 
 - `paper/` holds the LaTeX sources. The 15 Python scripts at the repository root are exactly
