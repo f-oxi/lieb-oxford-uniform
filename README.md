@@ -4,7 +4,7 @@
 （Lyuguang Zhu，School of Materials Science and Engineering, Wuhan University of Technology）
 的配套代码与数据。
 
-预印本：投稿后补上编号（Hexagon 或 arXiv）。论文以公开的版本为准。
+预印本：投稿后补上编号（Hexagon）。论文以公开的版本为准。
 
 ## 目录
 
@@ -76,13 +76,13 @@
 ## 隐私说明
 
 为避免邮箱被爬取，`paper/main.tex` 的仓库副本删掉了作者邮箱（署名与单位保留）；
-带邮箱的版本是 arXiv 上的投稿版。
+带邮箱的版本是 Hexagon 上的投稿版。
 
 ## English summary
 
 Companion code and data for "A certified decrement below the ion-sphere value for the uniform
 electron gas" (Lyuguang Zhu, Wuhan University of Technology). Preprint identifier to be added
-(Hexagon or arXiv).
+(Hexagon).
 
 - `paper/` holds the LaTeX sources. The 15 Python scripts at the repository root are exactly
   those listed in the Reproducibility section of the paper; `results/` holds the raw outputs
