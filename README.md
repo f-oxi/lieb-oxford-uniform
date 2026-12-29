@@ -14,6 +14,7 @@
     CERT_README.md    证书覆盖/不覆盖的范围、验证结果、复现方法
     RUN_FORMALIZATION.md  在别的机器上跑通两份 Lean 机检的步骤
     formal/           解析链条方向逻辑的 Lean 4 形式化（LOanalytic.lean，41 条定理，Rat；论文正文未引用）
+    mathlib_port/     三条方向陈述的 Mathlib 重述（Port.lean，实数，Lean 4.36.0 + Mathlib 4.36.0；论文 Reproducibility 一节引用）
     cert_dump.json    区间认证的精确二进有理数数据（含 780 个逐项下界）
     Fgrid.npz         F_cert 在 [0.01,1] 上的 121 点网格
     results/          论文表格与常数背后的原始输出（12 个 .out）
@@ -75,7 +76,7 @@
 
 ## 隐私说明
 
-为避免邮箱被爬取，`paper/main.tex` 的仓库副本删掉了作者邮箱（署名保留）；
+为避免邮箱被爬取，`paper/main.tex` 的仓库副本删掉了作者邮箱（只保留署名）；
 带邮箱的版本是 Hexagon 上的投稿版。
 
 ## English summary
@@ -97,4 +98,9 @@ electron gas" (Lyuguang Zhu). Preprint identifier to be added
   arithmetic over `Rat` (41 theorems, no Mathlib). It does not
   formalize the analytic chain; see `formal/README.md` for the exact scope. The paper text
   does not cite this file.
+- `mathlib_port/Port.lean` re-proves over the reals, with Mathlib, three directional
+  statements used in the paper (convexity of f and the finite-sum Jensen step, the Turán tail
+  arithmetic, the discrete layer-cake direction). It is a new proof of those statements, not a
+  verification of the paper's arguments; see `mathlib_port/README.md` for the
+  exact scope. The paper cites this file.
 - License: code and data are all rights reserved; the paper text follows the license chosen at deposit.
