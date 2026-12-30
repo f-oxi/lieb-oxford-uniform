@@ -1,0 +1,94 @@
+\section{Reproducibility}
+\label{sec:repro}
+
+The computation is organized as follows. All scripts are written in Python with NumPy and
+SciPy; the certified evaluation uses two processes.
+
+The scripts, the data files and the Lean~4 certificate listed below are available at
+\url{https://github.com/f-oxi/lieb-oxford-uniform}.
+
+\begin{itemize}\itemsep2pt
+\item \texttt{ln\_overlap5.py}: $F_{\rm cert}$ of Theorem~\ref{thm:J}, the closed forms
+\eqref{eq:J}--\eqref{eq:I}, and the certified sum \eqref{eq:cert}.
+\item \texttt{ln\_overlap5\_final.py}: the final configuration \eqref{eq:params} and the
+convergence table.
+\item \texttt{ln\_overlap5\_verify.py}, \texttt{ln\_overlap5\_cellcheck.py}: checks of
+\eqref{eq:J1}, \eqref{eq:J2}, of the closed forms, and cell-by-cell tightness.
+\item \texttt{reduce\_cryst.py}, \texttt{reduce\_cryst2.py}: Theorem~\ref{thm:reduce},
+the conversion tables, and the bcc check of Proposition~\ref{prop:bcc}.
+\item \texttt{turan\_sharp.py}: the $\varepsilon$-dimer family of
+Proposition~\ref{prop:turan}.
+\item \texttt{diag\_tail.py}: the diagonal-term identity \eqref{eq:diag} and the grid
+evaluation of \eqref{eq:Phi}.
+\item \texttt{gap\_side2.py}: the gap-side table and Proposition~\ref{prop:r0}.
+\item \texttt{voronoi\_bridge.py}: Proposition~\ref{prop:voronoi}.
+\item \texttt{rigorous\_cert.py}: the independent interval-arithmetic certification of Remark~\ref{rem:interval}.
+\item \texttt{cert\_dump.py}, \texttt{cert\_dump.json}: the exact dyadic data of the
+interval run, including the $780$ per-term lower bounds.
+\item \texttt{gen\_lean\_cert.py}, \texttt{LOcert.lean}: the Lean~4 certificate of
+Remark~\ref{rem:interval} and its generator.
+\item \texttt{mathlib\_port/Port.lean}: the Mathlib re-proof over $\R$ of three
+directional statements, described at the end of this section.
+\item \texttt{check\_cert.py}, \texttt{verify\_kernel.py}: the Python re-evaluation of the
+sixteen certificate inequalities, and the Lean kernel check with an axiom check and three
+mutation tests.
+\item \texttt{Fgrid.npz}: a $121$-point grid of $F_{\rm cert}$ on $[0.01,1]$.
+\end{itemize}
+
+The final full-resolution run uses $801$ points in $t$ on $[\theta^{1/3},1]$ and takes
+$1359$ seconds on two cores. The verification of the $\varepsilon$-dimer family takes
+$4.4$ seconds. The values quoted in Remark~\ref{prop:diag} are obtained from the expansion
+\eqref{eq:Phiexp} and from direct quadrature of \eqref{eq:Phi}, which agrees with
+\eqref{eq:Phiexp} to $4\times10^{-11}$ at $r=3\times10^{-3}$. The independent checks are:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+check & sample & result\\
+\midrule
+closed form $I(r,\rho)$ vs quadrature & $11$ pairs & relative error $\le9.2\times10^{-10}$\\
+closed form $\bar\alpha$ vs quadrature & $9$ pairs & relative error $\le5.7\times10^{-12}$\\
+\eqref{eq:J1} pointwise & $2000$ random triples & $0$ violations, median ratio $0.99974$\\
+\eqref{eq:J2} cellwise & $400$ (cell, bin) pairs & $0$ violations\\
+\eqref{eq:J2} boundary subcells & $900$ pairs & $0$ violations\\
+$F_{\rm cert}$ decreasing in $h$ & $6$ values & holds\\
+interval vs double precision & $4$ values of $h$ & brackets, width $1.3\times10^{-11}$\\
+tail bound on the $\varepsilon$-dimer family & $4$ scales & $0$ violations\\
+Lean~4 kernel on \texttt{LOcert.lean} & $16$ theorems & exit $0$, no axioms\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The interval comparison in the table covers four values of $h$ only and is not a global
+enclosure of the rounding error of the full-resolution computation; the certified constant
+is the reduced-resolution interval-arithmetic value of Remark~\ref{rem:interval}. The
+full-resolution value can be reproduced with
+\begin{verbatim}
+python3 ln_overlap5_final.py
+\end{verbatim}
+which prints
+\begin{verbatim}
+800      1.030398e-05   1.660993e-05     1.4507761486877
+\end{verbatim}
+
+The certificate of Remark~\ref{rem:interval} is checked with
+\begin{verbatim}
+lean LOcert.lean
+\end{verbatim}
+which exits with code $0$ and prints nothing (Lean~4.32.2).
+
+A separate Mathlib development, \texttt{mathlib\_port/Port.lean} in the same repository,
+re-proves over $\R$ three of the directional statements used above: the convexity of $f$
+in \eqref{eq:f} and the finite-sum form of the Jensen step, the arithmetic of the
+Tur\'an tail bound in Proposition~\ref{prop:tail}, and the discrete layer-cake direction of
+Corollary~\ref{cor:LP}. It was checked with Lean~4.36.0 and Mathlib~4.36.0; the ten
+declarations depend only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, and a mutation test that reverses the Jensen inequality is rejected.
+This is a new proof of these statements, not a verification of the arguments of this
+paper: the graph-theoretic fact and Hales' bound in Proposition~\ref{prop:tail} enter as
+hypotheses, the Tur\'an statements are proved for $t\le1$, the range in which
+Proposition~\ref{prop:tail} is stated, and not for the extension to
+$t\le(2\theta)^{1/3}$ used in \eqref{eq:Phi}, the Jensen step of Theorem~\ref{thm:J} is an
+integral over a continuous scale variable rather than a finite sum, the layer cake of
+Corollary~\ref{cor:LP} is used in its Stieltjes form, and the interval arithmetic is not
+formalized.

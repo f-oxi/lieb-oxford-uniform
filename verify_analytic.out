@@ -1,0 +1,24 @@
+verify_analytic: PASS
+lean: Lean (version 4.32.2, commit 35410a1f891b00c096849329e7e95da900f4c79d, Release)
+source: formal/LOanalytic.lean (58336 bytes)
+compile exit: 0
+theorems with #print axioms: 41
+axioms used: Classical.choice, Quot.sound, propext
+sorryAx present: no
+--- mutation tests
+  psi 定义改为 max - sum                       REJECTED     exit=1
+  corner_min 的反单调假设改成单调                    REJECTED     exit=1
+  psi_eq_zero_of_single 去掉非负性用法            REJECTED     exit=1
+  amgm 结论方向反转                              REJECTED     exit=1
+  sq_convex_nonneg 结论方向反转                  REJECTED     exit=1
+  ConvexScaled 结论方向反转                      REJECTED     exit=1
+  Convex1 权重与点配错                           REJECTED     exit=1
+  jensen_scaled 结论方向反转                     REJECTED     exit=1
+  JensenDir 去掉凸性假设                         REJECTED     exit=1
+  f2_jensen_pair 结论方向反转                    REJECTED     exit=1
+  cor_LP_dir 结论方向反转                        REJECTED     exit=1
+  ind 指示函数方向反转                             REJECTED     exit=1
+  lsum_zipWith_sub_telescope 差分方向反转        REJECTED     exit=1
+  turan_tail_dir 假设方向反转                    REJECTED     exit=1
+  one_le_inv 结论方向反转                        REJECTED     exit=1
+  turan_alpha_max_ge_half 去掉 1 ≤ 2θ        REJECTED     exit=1

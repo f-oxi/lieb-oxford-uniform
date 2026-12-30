@@ -3,7 +3,7 @@
 仓库里有两份 Lean 4 文件:
 
 - `LOcert.lean` —— 论文 Remark 5.5 的有理数证书 (16 条定理, `by decide`, 无公理);
-- `formal/LOanalytic.lean` —— 解析链条里"方向逻辑"的机检影子 (41 条定理, 类型 `Rat`, 用到 Lean 标准公理).
+- `formal/LOanalytic.lean` —— 解析链条里"方向逻辑"的机检影子 (86 条定理, 其中 41 条进 `#print axioms`, 类型 `Rat`, 用到 Lean 标准公理).
 
 两份都只用 Lean 4 核心库: 不需要 Mathlib, 不需要 lake 工程.
 

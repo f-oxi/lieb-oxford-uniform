@@ -35,7 +35,7 @@ openssl 3.5.10 / libzlib 1.3.2。
 
     lean LOcert.lean        # 退出码 0，无任何输出
 
-verify_kernel.py 一次跑完四件事（输出见 verify_kernel.out）：
+verify_kernel.py 一次跑完四件事（输出见 results/verify_kernel.out）：
 
 1. 内核检查：exit 0、无输出；
 2. 公理检查：对 16 条定理逐条 `#print axioms`，全部 "does not depend on any axioms"；
@@ -67,7 +67,7 @@ verify_kernel.py 一次跑完四件事（输出见 verify_kernel.out）：
 - gen_lean_cert.py -> LOcert.lean：证书生成器
 - check_cert.py：独立验算器（Python 精确整数）
 - verify_kernel.py：内核检查 + 公理检查 + 变异测试（需要本机有 lean；可用环境变量 LEAN 指定路径）
-- verify_kernel.out：上述脚本的输出
+- results/verify_kernel.out：上述脚本的输出
 
 ## 如何在别处复现
 

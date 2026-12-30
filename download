@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# 本地解包的 Lean 工具链, 不入库
+.lean4c/
+.lean4deps/
+
+# 打包与投稿产物
+dist/
+
+# LaTeX 编译产物 (注意: 只忽略 paper/ 下的, results/*.out 是证据文件)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.pdf
+paper/*.fls
+paper/*.fdb_latexmk
+
+# 脚本运行时生成的临时文件
+LOcert_axioms.lean
+LOcert_mut.lean
+formal/_mutant.lean
+
+.DS_Store

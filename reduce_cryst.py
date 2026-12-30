@@ -13,7 +13,7 @@
        贡献 F(t0*u); 若 u > u_-(delta) 则 (fcc 局部结构) 存在另一格点 y 使
        |z-y| <= 2t0*w(u,delta) < 2t0, 再贡献 F(t0*w).
        u_-(delta) = D*c - sqrt(D^2 c^2 - (D^2-1)),  w = sqrt(D^2+u^2-2Duc),  D=(1+delta)(1+eta).
-       (c = sqrt(2/3) 是 fcc 12 近邻方向对球面的覆盖常数: max_j cos φ_j >= sqrt(2/3).)
+       (c = 1/sqrt(2) 是 fcc 12 近邻方向对球面的覆盖常数: max_j cos φ_j >= 1/sqrt(2).)
   (iii) 故  (1/N) sum F >= (1-theta t0^-3 (1+delta)^-3) * Phi(t0,delta;c,eta),
         Phi = min_{u in [0,1)} [ F(t0 u) + 1_{u>u_-} F(t0 w(u,delta)) ].
 """
@@ -25,7 +25,7 @@ V1 = 4*np.pi/3
 THETA = np.pi/np.sqrt(18.0)
 CSTAR = 1.030398e-5
 T0 = THETA**(1.0/3.0)
-C0DIR = np.sqrt(2.0/3.0)
+C0DIR = 1.0/np.sqrt(2.0)
 
 HS = np.concatenate([np.linspace(0.01, 0.85, 85), np.linspace(0.86, 1.0, 36)])   # F_cert(0) 除零; h<0.01 用 F(0.01) 代替 (F 递减 => 保守)
 
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     print("A. 普适粗界 (只用 Hales, 无稳定性): max_t0 (1-theta t0^-3) F(t0) = %.5e  (t0=%.4f)"
           % (crude[i], t0s[i]))
 
-    # --- 理想 fcc 情形 (c=sqrt(2/3), eta=0) ---
+    # --- 理想 fcc 情形 (c=1/sqrt(2), eta=0) ---
     deltas = np.linspace(0.0, 0.72, 73)
     best = (-1.0, None, None)
     tab = np.zeros((len(t0s), len(deltas)))
@@ -109,7 +109,7 @@ if __name__ == "__main__":
             if v > best[0]:
                 best = (v, t, d)
     print()
-    print("B. 理想 fcc (c=sqrt(2/3)=%.5f, eta=0):" % C0DIR)
+    print("B. 理想 fcc (c=1/sqrt(2)=%.5f, eta=0):" % C0DIR)
     print("   max_{t0,delta} (1-theta t0^-3 (1+delta)^-3) Phi = %.5e   (t0=%.4f, delta=%.4f)"
           % best)
     print("   = c_* 的 %.1f 倍;  = bcc E_Coul (2.769e-3) 的 %.3f"
@@ -123,7 +123,7 @@ if __name__ == "__main__":
 
     # --- 稳定性退化: 方向覆盖常数 c 与近邻距离误差 eta ---
     print()
-    print("C. 稳定性退化 (c = sqrt(2/3) - eps1, eta = eps2; 对每个 (c,eta) 重新最大化 t0,delta):")
+    print("C. 稳定性退化 (c = 1/sqrt(2) - eps1, eta = eps2; 对每个 (c,eta) 重新最大化 t0,delta):")
     print("   %-10s %-10s %-14s %-10s %-10s" % ("eps1", "eps2", "bound", "/c_*", "t0*,delta*"))
     for eps1, eps2 in ((0.0, 0.0), (0.02, 0.0), (0.05, 0.0), (0.10, 0.0), (0.20, 0.0),
                        (0.0, 0.02), (0.0, 0.05), (0.0, 0.10),

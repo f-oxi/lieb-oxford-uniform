@@ -1,106 +1,101 @@
-# A certified decrement below the ion-sphere value for the uniform electron gas
+# LOanalytic.lean —— 解析链条中"方向逻辑"的形式化（Lean 4 核心，Rat）
 
-论文《A certified decrement below the ion-sphere value for the uniform electron gas》
-（Lyuguang Zhu）
-的配套代码与数据。
+## 这是什么
 
-预印本：投稿后补上编号（Hexagon）。论文以公开的版本为准。
+论文里有五处最容易出错的**方向**问题：定理 F 的符号与支集条件、定理 J 式 (5.49) 的角点最小与右端点和、
+(5.48)–(5.49) 里 Jensen 不等式的方向、推论 LP 里 P ≥ B 与 −F′ ≥ 0 的配合、
+Turán 尾界 (5.42)–(5.43) 的单调性。这个文件把这几处的**组合与序逻辑**抽出来，
+在 Lean 4 核心库（不引 Mathlib、不需要 lake）里证掉，类型用 `Rat`。
+文件无 `sorry`，无自定义公理。
 
-## 目录
+配套：`LOanalytic.lean`（证明）、`verify_analytic.py`（复核脚本）、`verify_analytic.out`（复核输出）。
 
-    paper/            论文 LaTeX 源码（main.tex + 11 个 sec_*.tex）
-    *.py              论文 Reproducibility 一节点名的 15 个脚本
-    LOcert.lean       Remark 5.5 的 Lean 4 有理数证书（16 条定理，by decide，无公理）
-    CERT_README.md    证书覆盖/不覆盖的范围、验证结果、复现方法
-    RUN_FORMALIZATION.md  在别的机器上跑通两份 Lean 机检的步骤
-    formal/           解析链条方向逻辑的 Lean 4 形式化（LOanalytic.lean，41 条定理，Rat；论文正文未引用）
-    mathlib_port/     三条方向陈述的 Mathlib 重述（Port.lean，实数，Lean 4.36.0 + Mathlib 4.36.0；论文 Reproducibility 一节引用）
-    cert_dump.json    区间认证的精确二进有理数数据（含 780 个逐项下界）
-    Fgrid.npz         F_cert 在 [0.01,1] 上的 121 点网格
-    results/          论文表格与常数背后的原始输出（12 个 .out）
-    requirements.txt  LICENSE  .gitignore
+## 覆盖（机检）
 
-脚本一览（与论文 Reproducibility 一节一致）：
+| 论文位置 | 定理 | 依赖的输入 |
+|---|---|---|
+| 定理 F 的 Ψ ≥ 0 | `psi_nonneg` / `psiFn_nonneg` | 每个 φ_i ≥ 0 |
+| supp Ψ ⊂ {n ≥ 2} 的组合核心 | `psi_eq_zero_of_single` / `psiFn_eq_zero_of_single` | 其余项在该点为 0 |
+| p(y) 必须是逐点最大 | `constant_p_breaks_nonneg`（常数 c > Σφ_i ⇒ Ψ < 0）、`pointwise_max_control` | 无 |
+| (5.49) 的 m 在 (hi,hi) 角 | `antitone_of_comp_left/right` → `corner_min` → `corner_min_on_grid` | f 单调（已证）、ᾱ 反单调（假设） |
+| A_i 右端点和是下界 | `lsum_map_le_of_antitone`、`right_endpoint_instance` | F 递减（假设） |
+| ρ_1ρ_2 ≥ ρ_1,lo ρ_2,lo ≥ 0 且 g − m ≥ 0 ⇒ 加权和非负 | `lsum_zipWith_nonneg` | 两列非负 |
+| f 关于两个变量单调 | `f2_monotone_left` / `f2_monotone_right` | `pos` 单调、平方在非负上单调 |
+| f 的两点凸性（Jensen 方向的两点内核） | `pos_convex` + `sq_convex_nonneg` → `f2_convex` | `amgm`（由 `0 ≤ (u−v)(u−v)` 得到） |
+| **多点离散 Jensen（一元）** | `convex_scaled_of_convex` → `jensen_scaled` → `jensen_list` → `jensen_dir` | `Convex1 f`（两点凸性，作假设） |
+| **多点离散 Jensen（f 的两点形式）** | `g1_convex` + `f2_eq_g1` → `f2_jensen_pair` | 权重非负、和为 1、长度相同 |
+| **推论 LP 的方向（(5.44)）** | `wsum_le_wsum_of_pw` + `layerSum_swap` + `layerSum_antitone` + `lsum_zipWith_sub_telescope` → `cor_LP_dir` | 权重非负、`PwLe B (lev.map (cnt h))`、F 逐点不低于阶梯函数 |
+| **Turán 尾界的方向（(5.42)–(5.43)）** | `one_le_inv` → `one_le_pow_of_one_le` → `turan_alpha_max_ge_half`；`turan_tail_dir` → `turan_tail_bound` | `α ≤ αmax`、`e ≥ N − α`（组合计数事实，作假设）、`1 ≤ 2θ`、`0 < t ≤ 1` |
 
-| 脚本 | 作用 |
-|---|---|
-| `ln_overlap5.py` | 定理 J 的 F_cert、闭式与认证求和 |
-| `ln_overlap5_final.py` | 最终配置与收敛表 |
-| `ln_overlap5_verify.py` | 两个逐点/逐格不等式与闭式的检查 |
-| `ln_overlap5_cellcheck.py` | 逐格紧性检查 |
-| `reduce_cryst.py` | 化简定理与换算表 |
-| `reduce_cryst2.py` | bcc 检验 |
-| `turan_sharp.py` | ε-dimer 族 |
-| `diag_tail.py` | 对角尾项的注记 |
-| `gap_side2.py` | gap-side 表与相应命题 |
-| `voronoi_bridge.py` | Voronoi 桥接命题 |
-| `rigorous_cert.py` | Remark 5.5 的独立区间算术认证 |
-| `cert_dump.py` | 导出精确有理数数据 → `cert_dump.json` |
-| `gen_lean_cert.py` | 由 `cert_dump.json` 生成 `LOcert.lean` |
-| `check_cert.py` | 用 Python 精确整数独立验算证书的 16 条不等式 |
-| `verify_kernel.py` | Lean 内核检查 + 公理检查 + 3 个变异测试 |
+`JensenDir` 的定义在第 8 节。它**带凸性假设**（`Convex1 f → …`）：最初的写法漏掉了这个假设，
+对任意 `f` 都是假的（取 `f = −id` 即可），已补上，并加了一条变异测试专门盯它。
 
-依赖关系：这些脚本只互相 import `ln_overlap5`、`reduce_cryst`、`rigorous_cert`，外部只用 numpy、scipy
-与标准库；读取的数据只有 `Fgrid.npz` 与 `cert_dump.json`（相对路径），在仓库根目录直接运行即可。
+## 覆盖与不覆盖的边界
 
-## 复现
+第 8 节里的 `FMonotoneLeft`、`FMonotoneRight`、`FConvex`、`Convex1`/`ConvexScaled`、`JensenDir`
+现在**全部已证**（`f2_monotone_left`、`f2_monotone_right`、`f2_convex`、`convex_scaled_of_convex`、
+`jensen_dir`）。
 
-    python3 -m pip install -r requirements.txt    # Python 3.11；numpy 2.4.6，scipy 1.17.1
+因此 (5.49) 里"Jensen 给出 e^{-2}∬g ≥ f(A_1,A_2)"这一步的**方向**已有离散影子：
+`f2_jensen_pair` 说的是，对任意点列 `l : List (Rat × Rat)` 与非负权重 `w`（和为 1），
+`f2 (Σ w·p.1) (Σ w·p.2) ≤ Σ w·f2 p.1 p.2`。
 
-    python3 ln_overlap5_final.py     # 最终配置与收敛表（论文的 801 点认证运行在两核上约 1359 秒）
-    python3 rigorous_cert.py full    # Remark 5.5 的区间算术认证（约 1 分钟）
-    python3 cert_dump.py             # 导出 cert_dump.json（约 1 分钟）
-    python3 gen_lean_cert.py         # 重新生成 LOcert.lean
+**仍不覆盖**的是把这句离散陈述接到论文那一步上的实分析胶水：
+连续测度 `r dr/((r_{k+1}²−r_k²)/2)` 与 `e^{-2}dρ_1dρ_2` 换成有限点列、
+ᾱ_k 的单调性、网格平均与积分的交换。这些都没有形式化。
 
-## 验证 Lean 证书
+连陈述都需要 Mathlib 的部分：周期盒上的库仑势与分布意义下的 Laplace、引理 F1 的势分解（含周期像）、
+L²(∇) 上的 Cauchy–Schwarz 与内积换算、Stieltjes 分部积分与 layer cake 的连续版本、
+Hales 球堆积与 Turán 尾界的连续版本、区间算术本身。
 
-    lean LOcert.lean          # 退出码 0、无输出（用 Lean 4.32.2 验证过；只需 Lean 4 核心，不需要 Mathlib 或 lake）
-    python3 check_cert.py     # 不需要 Lean：Python 精确整数独立验算，16/16 通过
-    python3 verify_kernel.py  # 需要 lean（可用 LEAN=/path/to/lean 指定）：内核检查 + 公理检查 + 3 个变异测试
-    lean formal/LOanalytic.lean        # 方向逻辑的形式化：退出码 0（Lean 4 核心，无需 Mathlib）
-    python3 formal/verify_analytic.py  # 编译 + 公理检查 + 16 个变异测试（可用 LEAN= 指定 lean）
+推论 LP 的**方向**（P ≥ B 逐点、权重非负 ⇒ 加权和比较；layer cake 的双重求和交换；相邻层差分的
+离散分部求和）已在第 13 节证掉；不覆盖的是连续测度下的 layer cake 与 Stieltjes 分部积分本身。
+Turán 尾界的**算术与单调性**已在第 14 节证掉；不覆盖的是组合计数事实“独立数 ≤ α 的 N 点图
+至少有 N − α 条边”，它在 `turan_tail_bound` 里留作显式假设 `he`（理由见第 14 节注释）。
 
-证书检查什么、不检查什么，见 `CERT_README.md`；本轮的验证记录见 `results/verify_kernel.out`。
+## 两条边界
 
-`formal/LOanalytic.lean` 覆盖什么、不覆盖什么，见 `formal/README.md`；验证记录见 `formal/verify_analytic.out`。
+1. 用 `Rat` 不是实数。证明只用到序、加法单调性与非负性，每一步在实数上同样成立，
+   但 Lean 本身没有验证实数版本。
+2. 这份文件不能替代第二读者。它锁死的是"符号或方向用反了"这一类错误。
 
-## 环境
+## 验证结果
 
-- Python 3.11.2，numpy 2.4.6，scipy 1.17.1
-- 证书：Lean 4.32.2（commit 35410a1f891b00c096849329e7e95da900f4c79d）
+工具链：Lean 4.32.2（commit 35410a1f891b00c096849329e7e95da900f4c79d），只需 Lean 4 核心。
 
-## 许可证
+    lean formal/LOanalytic.lean        # exit 0，无错误、无警告
+    python3 formal/verify_analytic.py  # 编译 + 公理检查 + 16 个变异测试（可用 LEAN=/path/to/lean 指定 lean）
 
-- 代码与数据：保留所有权利（见 `LICENSE`）。
-- 论文正文与 PDF：以投稿时选择的许可为准。
+`verify_analytic.out` 的要点：
 
-## 隐私说明
+    verify_analytic: PASS
+    compile exit: 0        theorems with #print axioms: 41
+    axioms used: Classical.choice, Quot.sound, propext      sorryAx: no
+    mutation tests: 16/16 REJECTED
 
-为避免邮箱被爬取，`paper/main.tex` 的仓库副本删掉了作者邮箱（只保留署名）；
-带邮箱的版本是 Hexagon 上的投稿版。
+公理说明：`propext` / `Classical.choice` / `Quot.sound` 是 Lean 标准公理，核心库 `Rat` 的引理本身
+就依赖它们；不是关于数学的额外假设。这与 `LOcert.lean` 的"零公理"不同。
 
-## English summary
+十六个变异测试（改动后必须编译失败）：
 
-Companion code and data for "A certified decrement below the ion-sphere value for the uniform
-electron gas" (Lyuguang Zhu). Preprint identifier to be added
-(Hexagon).
+1. `psi` 定义改成 `lmax l - lsum l` → 失败；
+2. `corner_min` 的反单调假设改成单调 → 失败；
+3. `psi_eq_zero_of_single` 去掉非负性的使用 → 失败；
+4. `amgm` 的结论方向反转 → 失败；
+5. `sq_convex_nonneg` 的结论方向反转 → 失败；
+6. `ConvexScaled` 的结论方向反转 → 失败；
+7. `Convex1` 的权重与点配错（`t·f y + (1−t)·f x`）→ 失败；
+8. `jensen_scaled` 的结论方向反转 → 失败；
+9. `JensenDir` 去掉凸性假设 → 失败；
+10. `f2_jensen_pair` 的结论方向反转 → 失败；
+11. `cor_LP_dir` 的结论方向反转 → 失败；
+12. `ind` 指示函数方向反转（`x < t` 改成 `t < x`）→ 失败；
+13. `lsum_zipWith_sub_telescope` 的差分方向反转 → 失败；
+14. `turan_tail_dir` 的假设方向反转（`α ≤ αmax` 改成 `αmax ≤ α`）→ 失败；
+15. `one_le_inv` 的结论方向反转（`1 ≤ t⁻¹` 改成 `t⁻¹ ≤ 1`）→ 失败；
+16. `turan_alpha_max_ge_half` 去掉 `1 ≤ 2θ` 假设 → 失败。
 
-- `paper/` holds the LaTeX sources. The 15 Python scripts at the repository root are exactly
-  those listed in the Reproducibility section of the paper; `results/` holds the raw outputs
-  behind the paper's tables and constants.
-- Reproduce: `pip install -r requirements.txt`, then `python3 ln_overlap5_final.py` and
-  `python3 rigorous_cert.py full`.
-- `LOcert.lean` is a Lean 4 core certificate (no Mathlib) for the rational bookkeeping of
-  Remark 5.5: `lean LOcert.lean` exits 0 with no output (verified with Lean 4.32.2). See
-  `CERT_README.md` for what it does and does not cover.
-- `formal/LOanalytic.lean` machine-checks the direction logic of Theorem F, of (5.49), of
-  the multi-point discrete Jensen step, of the corollary LP step and of the Turán tail
-  arithmetic over `Rat` (41 theorems, no Mathlib). It does not
-  formalize the analytic chain; see `formal/README.md` for the exact scope. The paper text
-  does not cite this file.
-- `mathlib_port/Port.lean` re-proves over the reals, with Mathlib, three directional
-  statements used in the paper (convexity of f and the finite-sum Jensen step, the Turán tail
-  arithmetic, the discrete layer-cake direction). It is a new proof of those statements, not a
-  verification of the paper's arguments; see `mathlib_port/README.md` for the
-  exact scope. The paper cites this file.
-- License: code and data are all rights reserved; the paper text follows the license chosen at deposit.
+## 与论文的关系
+
+论文正文没有引用这个文件；论文里"Lean 只覆盖有理记账"的说法仍然准确。
+如果要写进论文，措辞应为"方向逻辑的机检影子"，不能说成"解析链条已形式化"。

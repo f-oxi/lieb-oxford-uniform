@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Coul}{\mathcal{E}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\vol}{vol}
+
+\title{A certified decrement below the ion-sphere value\\
+for the uniform electron gas}
+\author{Lyuguang Zhu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Onsager--Lieb--Oxford argument bounds the indirect Coulomb energy by smearing each
+electron over a sphere of radius $r_s$ and dropping the resulting field energy. In the
+form given by P\'alsson [arXiv:2612.12980v1], the energy of a configuration $X$ at uniform
+density splits as $E(X)=\sum_i E_1(x_i)+L(X)+R(X)$, with $L\ge 0$ the overlap energy and
+$R\ge 0$ the remaining field energy, and
+$D[\rho]-V_{ee}=C_0 I[\rho]-\langle L\rangle-\langle R\rangle$. We prove a lower bound
+for $R$. Let $n(y)=\#\{i:\ |y-x_i|<r_s\}$ be the covering function of the ion spheres, counting the periodic images. We
+show $R(X)\ge E_{\rm Coul}(\rho_0(n-1))$, the Coulomb energy of the excess occupation, so
+that $R$ is at least the entire field energy dropped in the Lieb--Oxford argument. We then
+prove a scale-space identity for this functional and a two-point bound
+$E_{\rm Coul}\ge\sum_{i<j}F(h_{ij})$ with $h_{ij}=|x_i-x_j|/(2r_s)$. Combining it with the
+Tur\'an--Hales tail bound for the pair distribution and an evaluation scheme for $F$ in
+which every step is a rigorous inequality (Jensen's inequality in the scale and radial
+variables, closed-form radial integrals, and a lower Riemann sum in $h$), we obtain
+$E_{\rm Coul}\ge c_*N$ with $c_*=1.0304\times10^{-5}$ at $r_s=1$ in double precision. An independent interval-arithmetic evaluation at reduced resolution, machine-checked in Lean~4, gives the fully rigorous $c_*\ge 9.00698010285\times10^{-6}$. Consequently, for every state of the uniform
+electron gas,
+\[
+D[\rho_0]-V_{ee}\le \Big(C_0-\frac{c_*}{c}\Big)I[\rho_0],
+\]
+so that the certified bound is
+$C_{\rm LO}^{\rm unif}\le 1.45077823943537$. The full-resolution double-precision
+evaluation gives the estimate $C_{\rm LO}^{\rm unif}\approx1.4507761486877$, which is not
+certified, because the rounding error of the full-resolution computation is not enclosed.
+The certified decrement below the ion-sphere value is
+$\delta_R\ge1.45191794557\times10^{-5}$ (full-resolution estimate
+$\delta_R=1.6610\times10^{-5}$), which is much larger than the decrement
+proved by P\'alsson and larger than the value announced for the full constant in \cite{Kolli2026}, although our proof is restricted to the uniform-density case. We also
+prove three negative results that close off directions: the Tur\'an tail bound is the
+infimum at every scale, so no pointwise improvement of the pair-count bound is possible;
+the scale-space diagonal-term route yields at most $3.04\times10^{-9}$; and a volume-only
+bound on the gap side is capped by the bathtub principle at $+0.67\,c_*$. Finally, we prove a
+one-way reduction theorem: a lower bound of about $0.72$ on the directional covering
+constant of maximal separated sets, together with a control of the separation defect,
+would supply the remaining crystalline factor ($128$), with an explicit conversion table;
+the ideal fcc value $1/\sqrt2$ gives $110\,c_*$; no converse is proved. We also exhibit a body-centred-cubic counterexample
+showing that a stability hypothesis for near-optimal packings alone would not suffice. The analytic arguments are not formalized in a proof assistant; the Lean certificate covers only the rational bookkeeping.
+\end{abstract}
+
+\input{sec_intro}
+\input{sec_setup}
+\input{sec_thmF}
+\input{sec_scale}
+\input{sec_cert}
+\input{sec_main}
+\input{sec_negative}
+\input{sec_gap}
+\input{sec_reduce}
+\input{sec_open}
+\input{sec_repro}
+
+\subsection*{Provenance and disclosure}
+This work was developed with substantial assistance from large language models
+(MiniMax-M4), used for mathematical exploration, derivations, numerical
+implementation and drafting. The analytic arguments were re-derived by hand and
+independently audited, and the numerical constant was re-certified with an
+independent interval-arithmetic implementation (Remark~\ref{rem:interval}), whose
+rational bookkeeping is machine-checked in Lean~4. The analytic arguments of this paper
+are not formalized in a proof assistant. A separate Mathlib development, produced with
+large language model assistance in an external session to a specification prepared by the
+author, re-proves over $\R$ three directional statements used above; it is a new proof of
+those statements and not a verification of the arguments of this paper
+(Section~\ref{sec:repro}). The submitting author takes full responsibility
+for the contents of this paper.
+
+\subsection*{Acknowledgments}
+We thank Yingao Tang for carrying out the Mathlib port described in Section~\ref{sec:repro}
+in a local Lean~4.36.0 / Mathlib~4.36.0 environment and for providing the build, axiom and
+mutation logs.
+
+\begin{thebibliography}{99}
+
+\bibitem{LO1981}
+E.~H. Lieb and S.~Oxford,
+\emph{Improved lower bound on the indirect Coulomb energy},
+Int. J. Quantum Chem. \textbf{19}, 427 (1981).
+
+\bibitem{Lieb1979}
+E.~H. Lieb,
+\emph{A lower bound for Coulomb energies},
+Phys. Lett. A \textbf{70}, 444 (1979).
+
+\bibitem{ChanHandy1999}
+G.~K.-L. Chan and N.~C. Handy,
+\emph{Optimized Lieb--Oxford bound for the exchange-correlation energy},
+Phys. Rev. A \textbf{59}, 3075 (1999).
+
+\bibitem{LLS2022}
+M.~Lewin, E.~H. Lieb, and R.~Seiringer,
+\emph{Improved Lieb--Oxford bound on the indirect and exchange energies},
+Lett. Math. Phys. \textbf{112}, 92 (2022); arXiv:2203.12473.
+
+\bibitem{YeLi2026}
+Y.~Li,
+\emph{Improvement on the Lieb--Oxford bound},
+Phys. Rev. A \textbf{114}, 062811 (2026).
+
+\bibitem{YeLi2026b}
+Y.~Li,
+\emph{Nearly tight Lieb--Oxford bound on the exchange energy},
+arXiv:2612.19596v2 (2026).
+
+\bibitem{Palsson2026}
+G.~K. P\'alsson,
+\emph{The Lieb--Oxford constant lies below the ion-sphere value},
+arXiv:2612.12980v1 (2026), with Supplemental Material; Lean~4 verification archive
+\url{https://github.com/scatterer/lieb-oxford-lean-archive}.
+
+\bibitem{FDL1986}
+C.~Fefferman and R.~de la Llave,
+\emph{Relativistic stability of matter. I},
+Rev. Mat. Iberoamericana \textbf{2}, 119 (1986).
+
+\bibitem{Onsager1939}
+L.~Onsager,
+\emph{Electrostatic interaction of molecules},
+J. Phys. Chem. \textbf{43}, 189 (1939).
+
+\bibitem{LiebNarnhofer1975}
+E.~H. Lieb and H.~Narnhofer,
+\emph{The thermodynamic limit for jellium},
+J. Stat. Phys. \textbf{12}, 291 (1975).
+
+\bibitem{Hales2005}
+T.~C. Hales,
+\emph{A proof of the Kepler conjecture},
+Ann. of Math. \textbf{162}, 1065 (2005).
+
+\bibitem{Blichfeldt1929}
+H.~F. Blichfeldt,
+\emph{The minimum value of quadratic forms, and the closest packing of spheres},
+Math. Ann. \textbf{101}, 605 (1929).
+
+\bibitem{Rogers1958}
+C.~A. Rogers,
+\emph{The packing of equal spheres},
+Proc. London Math. Soc. (3) \textbf{8}, 609 (1958).
+
+\bibitem{Turan1941}
+P.~Tur\'an,
+\emph{Eine Extremalaufgabe aus der Graphentheorie},
+Mat. Fiz. Lapok \textbf{48}, 436 (1941).
+
+\bibitem{YongLi2026}
+Y.~Li,
+\emph{A quantitative improvement of the ion-sphere gap in the three-dimensional
+Lieb--Oxford inequality},
+Hexagon 2612.02335v1 (2026), \url{https://hexagonmath.org/2612.02335v1}.
+
+\bibitem{Kolli2026}
+M.~Kolli,
+\emph{A Lean proof of Yong Li's Lieb--Oxford bound and a numerical refinement},
+Hexagon 2612.05146v1 (2026), \url{https://hexagonmath.org/2612.05146v1}.
+
+\bibitem{Petkov2026}
+S.~Petkov,
+\emph{Local charge fluctuations and a screening bound for the Lieb--Oxford constant},
+Hexagon 2612.03324v1 (2026), \url{https://hexagonmath.org/2612.03324v1}.
+
+\bibitem{Cert2026}
+\emph{Lieb--Oxford certificate}, GitHub repository (2026),
+\url{https://github.com/powerofjinbo/lieb-oxford-certificate}; the repository claims
+$C_{\rm LO}\le 1.531448133830534$ in three dimensions, reports a Physics Commons V2 verdict (level A, milestone L3), and states that its additional fixed-measure proof needs review separately from that verdict.
+
+\bibitem{LTS2026}
+\emph{Is the uniform electron gas the worst case of the Lieb--Oxford bound?}
+Left to Solve problem (statement added 24 December 2026); a refutation of the formal
+statement was accepted by the Lean~4 kernel on 24 December 2026, while the comparison of
+the formal statement with the problem is still waiting for reviewers,
+\url{https://lefttosolve.com/p/lieb-oxford-constant-equals-uniform-electron-gas};
+\url{https://github.com/lefttosolve2/open-math-agents/pull/356239}.
+
+\end{thebibliography}
+
+\end{document}

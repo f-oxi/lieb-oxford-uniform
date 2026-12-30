@@ -1,0 +1,117 @@
+\section{The remaining field energy dominates the excess-occupation energy}
+\label{sec:thmF}
+
+\begin{lemma}[potential decomposition]
+\label{lem:F1}
+For every configuration $X$,
+\begin{equation}
+V=\widetilde W+\sum_{i=1}^N\varphi_i ,
+\qquad
+-\Delta\widetilde W=4\pi\rho_0\,(n-1)=3(n-1).
+\label{eq:F1}
+\end{equation}
+Consequently
+\begin{equation}
+V-p=\widetilde W+\Psi,
+\qquad
+\Psi:=\sum_i\varphi_i-\max_i\varphi_i\ \ge\ 0,
+\qquad
+\supp\Psi\subset\{n\ge 2\}.
+\label{eq:F1b}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:V}, $-\Delta V=4\pi(\sum_i\delta_{x_i}-\rho_0)$. By \eqref{eq:w},
+$-\Delta w_{x_i}=4\pi\rho_0\mathbf 1_{B_1(x_i)}$, hence
+$-\Delta\varphi_i=4\pi(\delta_{x_i}-\rho_0\mathbf 1_{B_1(x_i)})$ and
+\[
+-\Delta\Big(V-\sum_i\varphi_i\Big)
+=4\pi\Big(-\rho_0+\rho_0\sum_i\mathbf 1_{B_1(x_i)}\Big)
+=4\pi\rho_0(n-1).
+\]
+The sums are understood with the periodic images of the electrons, so that $n$ is the
+covering function on the torus and the identity is exact; the maximum in \eqref{eq:F1b}
+is over the same family. The function $\Psi$ is nonnegative because it is a sum minus its largest term, and
+$\Psi(y)>0$ requires at least two positive terms, that is, $n(y)\ge 2$.
+\end{proof}
+
+\begin{theorem}[remaining field energy]
+\label{thm:F}
+For every configuration $X$ at density $1$,
+\begin{equation}
+R(X)=\frac{1}{8\pi}\int_\Lambda |\nabla(V-p)|^2\,dy
+\ \ge\
+E_{\rm Coul}\big(\rho_0(n-1)\big)
+=\frac{1}{8\pi}\int_\Lambda |\nabla\widetilde W|^2\,dy .
+\label{eq:thmF2}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $E_{\rm Coul}(\rho_0(n-1))=0$, then $n=1$ almost everywhere, $\widetilde W=0$ and
+\eqref{eq:thmF2} holds trivially; assume henceforth that $E_{\rm Coul}>0$. Put
+$\Phi:=V-p=\widetilde W+\Psi$. By Cauchy--Schwarz,
+\begin{equation}
+\int_\Lambda|\nabla\Phi|^2
+\ \ge\
+\frac{\big\langle\nabla\Phi,\nabla\widetilde W\big\rangle^2}
+{\int_\Lambda|\nabla\widetilde W|^2}.
+\label{eq:CS}
+\end{equation}
+The inner product is
+\begin{equation}
+\big\langle\nabla\Phi,\nabla\widetilde W\big\rangle
+=\int_\Lambda \Phi\,(-\Delta\widetilde W)
+=4\pi\rho_0\int_\Lambda(\widetilde W+\Psi)(n-1).
+\label{eq:inner}
+\end{equation}
+On $\supp\Psi$ we have $n-1\ge 1$ and $\Psi\ge 0$, so
+$\int\Psi(n-1)\ge 0$. Moreover, since
+$E_{\rm Coul}(\rho_0(n-1))=\frac12\int_\Lambda\rho_0(n-1)\widetilde W$,
+\begin{equation}
+4\pi\rho_0\int_\Lambda\widetilde W\,(n-1)
+=8\pi\,E_{\rm Coul}\big(\rho_0(n-1)\big),
+\qquad
+\int_\Lambda|\nabla\widetilde W|^2
+=8\pi\,E_{\rm Coul}\big(\rho_0(n-1)\big).
+\label{eq:inner2}
+\end{equation}
+Therefore $\langle\nabla\Phi,\nabla\widetilde W\rangle
+\ge 8\pi E_{\rm Coul}(\rho_0(n-1))$, and \eqref{eq:CS} gives
+\[
+\int_\Lambda|\nabla\Phi|^2
+\ \ge\
+\frac{\big(8\pi E_{\rm Coul}(\rho_0(n-1))\big)^2}
+{8\pi E_{\rm Coul}(\rho_0(n-1))}
+=8\pi E_{\rm Coul}\big(\rho_0(n-1)\big).
+\]
+Dividing by $8\pi$ proves \eqref{eq:thmF2}.
+\end{proof}
+
+\begin{remark}[strictness]
+\label{rem:strict}
+Equality in \eqref{eq:thmF2} would require $\int\Psi(n-1)=0$, hence $\Psi=0$ almost
+everywhere on $\{n\ge 2\}$. Where exactly two ion spheres overlap one has
+$\Psi=\min(\varphi_i,\varphi_j)>0$, and more generally $\Psi>0$ wherever at least two of
+the $\varphi_i$ are positive. Hence $\Psi$ vanishes almost everywhere only if the ion
+spheres overlap on a set of measure zero, that is, if they tile $\Lambda$ up to a null
+set. This is impossible at density $1$: a tiling by unit balls would be a packing of
+density $1$, while Hales' theorem \cite{Hales2005} gives the upper bound
+$\pi/\sqrt{18}<1$. Thus the inequality is strict for every configuration. For the three cubic lattices the measured ratios are
+$R/E_{\rm Coul}=1.165$ (bcc), $1.045$ (fcc) and $1.186$ (sc) on a $128^3$ grid; using the
+exact lattice value of $R$ instead of the grid value, $E_{\rm Coul}$ captures $81\%$ (bcc)
+and $90\%$ (fcc) of $R$.
+\end{remark}
+
+\begin{remark}[what the bound means]
+\label{rem:meaning}
+In the Onsager--Lieb--Oxford argument \cite{Onsager1939,LO1981,LiebNarnhofer1975} the
+charge of each electron is spread uniformly over a ball of radius $r_s$. The spread charges
+together with the background have density $\rho_0 n-\rho_0=\rho_0(n-1)$, and their field
+energy is exactly $E_{\rm Coul}(\rho_0(n-1))$. Lieb and Oxford drop this field energy.
+Theorem~\ref{thm:F} says that the remaining field energy $R$ of \cite{Palsson2026}, which is
+also dropped there, is not smaller than the entire field energy dropped in the
+Lieb--Oxford argument. Every lower bound for $E_{\rm Coul}(\rho_0(n-1))$ is therefore a
+lower bound for $\langle R\rangle$ and hence improves the constant in \eqref{eq:avguniform}.
+\end{remark}

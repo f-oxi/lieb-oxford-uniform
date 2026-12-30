@@ -13,7 +13,7 @@ import ln_overlap5 as L
 V1 = 4*np.pi/3
 THETA = np.pi/np.sqrt(18.0)
 CSTAR = 1.030398e-5
-BTHETA = 6.332e-4
+GAMMA_THETA = 0.625*THETA + 0.5 - 1.125*THETA**(1.0/3.0) - 0.25*THETA*np.log(THETA)
 EC = {"bcc": 2.769e-3, "fcc": 3.366e-3, "sc": 1.326e-2}
 
 RS = [0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09,
@@ -56,10 +56,32 @@ def Phi_bathtub(avol):
     return 4*np.pi*float(np.trapezoid((rho - 1.0)**2*rho**2, rho))
 
 
+def capvol(h, R=1.0):
+    """volume of the cap of a ball of radius R beyond distance h"""
+    return (np.pi/3)*(R - h)**2*(2*R + h) if h < R else 0.0
+
+
+def gamma_exact(kind):
+    """exact gap-volume fraction |G|/|Lambda| = z*cap(h_1)/V_1.
+
+    In the three cubic lattices the unit balls overlap only in nearest-neighbour
+    pairs, so |G|/N = (z/2) V_lens(1,1,d_1) = z cap(d_1/2).
+    """
+    a, pts, Zp = cell(kind)
+    if kind == "bcc":
+        z, h1 = 8, a*np.sqrt(3.0)/4.0
+    elif kind == "fcc":
+        z, h1 = 12, a/(2.0*np.sqrt(2.0))
+    else:
+        z, h1 = 6, a/2.0
+    return z*capvol(h1)/V1
+
+
 if __name__ == "__main__":
     print("="*82)
     print("gap_side2.py --- 间隙侧第二版 (常规胞 + 细网格)")
     print("="*82)
+    MGZ = {}
     for kind in ("bcc", "fcc", "sc"):
         a, pts, Zp = cell(kind)
         V = a**3
@@ -83,6 +105,7 @@ if __name__ == "__main__":
         L2 = float(np.sum(np.maximum(n0 - 1.0, 0.0)**2))*dv
         Im = float(np.sum(n0 - 1.0))*dv
         MG = float(np.sum(np.maximum(dmin - 1.0, 0.0)**2))*dv
+        MGZ[kind] = MG/Zp
         gam = G0/V
         print("  (A) r=0 (Mc=%d, 间距 %.5f):" % (Mc, a/Mc))
         print("      |G|/V = %.6f   M_G/Z = %.5e   D_0/Z = %.5e   2|G|/Z = %.5e"
@@ -154,12 +177,16 @@ if __name__ == "__main__":
     print("="*82)
     print("D. 浴缸原理的形状损失 (M_G >= Z*Phi(a), a = 每粒子间隙体积)")
     print("   %-28s %-13s %-13s %-13s" % ("情形", "a", "Phi(a)", "(1/4π)Phi(a)"))
-    for tag, gv in (("Hales 界 B(θ)", BTHETA), ("fcc 实测 γ", 0.08189), ("bcc 实测 γ", 0.08464)):
+    for tag, gv in (("Hales 界 Γ(θ)", GAMMA_THETA), ("fcc 精确 γ", gamma_exact("fcc")),
+                    ("bcc 精确 γ", gamma_exact("bcc"))):
         av = gv*V1
         P = Phi_bathtub(av)
-        print("   %-28s %-13.5e %-13.5e %-13.5e  (= %.3f c_*)"
+        print("   %-28s %-13.5e %-13.5e %-13.5e  (= %.3g c_*)"
               % (tag, av, P, P/(4*np.pi), P/(4*np.pi)/CSTAR))
-    print("   晶体实测 M_G/Z: bcc %.5e, fcc %.5e (见上)" % (5.95e-4, 1.857e-3))
-    print("   注: 即使间隙体积界改进到 fcc 实测值, 浴缸原理仍只给 (1/4π)Phi ~ 0.5 c_*,")
-    print("       因为浴缸取的是最优形状 (球), 而晶体的间隙是薄网络, ∫(d-1)^2 大 ~6 倍.")
+    print("   晶体实测 M_G/Z: bcc %.5e, fcc %.5e, sc %.5e (见上)" % (MGZ["bcc"], MGZ["fcc"], MGZ["sc"]))
+    print("   注: 即使间隙体积界改进到 fcc 精确值, 浴缸原理仍只给上表 fcc/bcc 行的 (1/4π)Phi,")
+    print("       因为浴缸取的是最优形状 (球), 而晶体的间隙是薄网络:")
+    for kind in ("fcc", "bcc"):
+        print("   形状损失 %s: (M_G/Z)/Phi(a) = %.1f 倍"
+              % (kind, MGZ[kind]/Phi_bathtub(gamma_exact(kind)*V1)))
     print("="*82)
