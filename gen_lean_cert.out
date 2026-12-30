@@ -1,7 +1,0 @@
-LOcert.lean written: 371 lines, 780 terms
-min term (exact): -4.940656e-324   negative terms: 32
-certified decimals:
-  c_*      >= 9.006980102850e-06   (exact lo 9.006980102857927e-06)
-  delta_R  >= 1.4519179455700e-05  (exact lo 1.4519179455793407e-05)
-  C0-dR    <= 1.45077823943537  (exact hi 1.4507782394353683)
-aggregation slack (exact sum - cstarLo) = 1.060e-18

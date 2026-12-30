@@ -1,4 +1,0 @@
-﻿port/Port.lean:127:2: error: 'calc' expression has type
-  fR (∑ i ∈ s, w i * a i) (∑ i ∈ s, w i * b i) ≤ ∑ i ∈ s, w i * fR (a i) (b i)
-but is expected to have type
-  fR (∑ i ∈ s, w i * a i) (∑ i ∈ s, w i * b i) ≥ ∑ i ∈ s, w i * fR (a i) (b i)

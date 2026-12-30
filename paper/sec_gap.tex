@@ -60,7 +60,7 @@ follows (all entries per particle); $c_*=1.0304\times10^{-5}$.
 \toprule
 quantity (per particle) & bcc & fcc & sc\\
 \midrule
-$|G|/|\Lambda|$ & $0.08352$ & $0.07927$ & $0.15826$\\
+$|G|/|\Lambda|$ & $0.08370$ & $0.07914$ & $0.15842$\\
 $M_G/N$ & $6.2566\times10^{-4}$ & $1.7826\times10^{-3}$ & $8.7938\times10^{-3}$\\
 hard gap $\frac{1}{4\pi}M_G/N$ & $4.979\times10^{-5}$ & $1.419\times10^{-4}$ & $6.998\times10^{-4}$\\
 \quad in units of $c_*$ & $4.83$ & $13.8$ & $67.9$\\
@@ -73,10 +73,18 @@ $E_{\rm Coul}/N$ & $2.769\times10^{-3}$ & $3.366\times10^{-3}$ & $1.326\times10^
 \end{tabular}
 \end{center}
 
+The gap volumes are exact: in the three lattices the unit balls overlap only in
+nearest-neighbour pairs, so $|G|/N=(z/2)V_{\rm lens}(1,1,d_1)$, where $z$ is the
+coordination number and $d_1$ the nearest-neighbour distance; the other entries are
+grid values, $128^3$ for the quantities at $r=0$ and $64^3$ for the two $r$-integrals,
+which are trapezoid sums over $33$ values of $r$. By Theorem~\ref{thm:scale} the sum of
+the two $r$-integrals equals $E_{\rm Coul}/N$ in the continuum; on the grid it falls
+short of the last row by a few percent (Remark~\ref{rem:deviations}).
+
 The soft gap, defined with $Q_r=\int(1-n_r)_+^2$, is $26.4$, $15.2$ and $10.7$ times
 larger than the hard gap for bcc, fcc and sc. The reason is that $Q_r$ is close to $1$ on
-the whole gap $G$, whereas $|G_r|$ decays rapidly: for bcc, $|G_r|/N$ is $0.3498$ at
-$r=0$, $0.0828$ at $r=0.05$ and $0.0061$ at $r=0.1$. The soft gap accounts for $47\%$
+the whole gap $G$, whereas $|G_r|$ decays rapidly: for bcc, $|G_r|/N$ is $0.3506$ at
+$r=0$ and, on the grid, $0.0828$ at $r=0.05$ and $0.0061$ at $r=0.1$. The soft gap accounts for $47\%$
 (bcc), $64\%$ (fcc) and $56\%$ (sc) of $E_{\rm Coul}$, and the overlap side for $51\%$,
 $33\%$ and $40\%$.
 
@@ -97,12 +105,22 @@ and the function $a\mapsto\Phi(a)$ is convex. Consequently
 \toprule
 volume bound & $a$ & $\Phi(a)$ & $\frac{1}{4\pi}\Phi(a)$ & relative to $c_*$\\
 \midrule
-Hales, $B(\theta)=6.332\times10^{-4}$ & $2.652\times10^{-3}$ & $3.937\times10^{-11}$ & $3.133\times10^{-12}$ & $3.0\times10^{-7}$\\
-fcc measured, $\gamma=0.0793$ & $0.3320$ & $7.435\times10^{-5}$ & $5.916\times10^{-6}$ & $0.574$\\
-bcc measured, $\gamma=0.0835$ & $0.3498$ & $8.678\times10^{-5}$ & $6.906\times10^{-6}$ & $0.670$\\
+Hales, $\Gamma(\theta)=6.334\times10^{-4}$ & $2.653\times10^{-3}$ & $3.941\times10^{-11}$ & $3.136\times10^{-12}$ & $3.0\times10^{-7}$\\
+fcc exact, $\gamma=0.07914$ & $0.3315$ & $7.399\times10^{-5}$ & $5.888\times10^{-6}$ & $0.571$\\
+bcc exact, $\gamma=0.08370$ & $0.3506$ & $8.734\times10^{-5}$ & $6.951\times10^{-6}$ & $0.675$\\
 \bottomrule
 \end{tabular}
 \end{center}
+The first row uses the Hales packing bound for the gap volume fraction,
+\begin{equation}
+\frac{|G|}{|\Lambda|}\ \ge\ \Gamma(\theta),
+\qquad
+\Gamma(\theta):=3\theta\int_{\theta^{1/3}}^{1}\frac{2-3t+t^{3}}{4}\,t^{-4}\,dt
+=\frac58\theta+\frac12-\frac98\theta^{1/3}-\frac{\theta}{4}\ln\theta ,
+\label{eq:Gamma}
+\end{equation}
+where $\theta=\pi/\sqrt{18}$ is the Hales density. The entry $a$ of the first row is
+$(4\pi/3)\Gamma(\theta)$, because $a=|G|/N=(4\pi/3)|G|/|\Lambda|$.
 \end{proposition}
 
 \begin{proof}
@@ -112,16 +130,18 @@ $\dist(y,X)=|y-x_i|>1$; hence $G=\bigsqcup_i\big(V_i\setminus B_1(x_i)\big)$ and
 M_G=\sum_i\int_{V_i\setminus B_1(x_i)}\big(|y-x_i|-1\big)^2\,dy .
 \]
 For one cell, let $\rho(u)$ be its radial function and
-$\Phi_1(\rho)=\int_1^\rho(\rho'-1)^2\rho'^2\,d\rho'$. Then
+$\Phi_1(\rho)=\int_1^{\max(\rho,1)}(\rho'-1)^2\rho'^2\,d\rho'$, which vanishes for $\rho\le1$ (a direction with $\rho(u)<1$ contributes nothing to $V_i\setminus B_1(x_i)$). Then
 \[
 \int_{V_i\setminus B_1(x_i)}\big(|y-x_i|-1\big)^2\,dy
 =\int_{S^2}\Phi_1\big(\rho(u)\big)\,d\omega,
 \qquad
-a_i:=|V_i\setminus B_1(x_i)|=\frac13\int_{S^2}\big(\rho(u)^3-1\big)\,d\omega .
+a_i:=|V_i\setminus B_1(x_i)|=\frac13\int_{S^2}\big(\rho(u)^3-1\big)_+\,d\omega .
 \]
-The function $\psi(q)=\Phi_1((1+q)^{1/3})$ satisfies
+With $q(u)=\big(\rho(u)^3-1\big)_+\ge0$, the function
+$\psi(q)=\Phi_1((1+q)^{1/3})$ satisfies
 $\psi'(q)=((1+q)^{1/3}-1)^2/3$ and
-$\psi''(q)=2((1+q)^{1/3}-1)/(9(1+q)^{2/3})\ge0$, so Jensen's inequality on $S^2$
+$\psi''(q)=2((1+q)^{1/3}-1)/(9(1+q)^{2/3})\ge0$ for $q\ge0$, and $\psi\equiv0$ for
+$q\le0$; hence $\psi$ is convex on $[0,\infty)$, so Jensen's inequality on $S^2$
 gives
 \[
 \int_{S^2}\Phi_1\big(\rho(u)\big)\,d\omega
@@ -129,15 +149,47 @@ gives
 \]
 Summing over the cells and applying Jensen once more to the convex function
 $a\mapsto\Phi(a)$ gives \eqref{eq:bathtub}. The numerical values follow by quadrature.
+For \eqref{eq:Gamma}, write
+$h_i=\min_{j\ne i}h_{ij}$ and
+\[
+\operatorname{cap}(h)=\frac{\pi}{3}(1-h)^2(2+h)\,\mathbf 1_{h<1},
+\qquad
+\frac{\operatorname{cap}(h)}{V_1}=\frac{2-3h+h^3}{4}\quad (h\le1).
+\]
+The bisector plane with a nearest neighbour of $x_i$ lies at distance $h_i$ from
+$x_i$, so the cap of $B_1(x_i)$ beyond that plane is disjoint from $V_i$. Since
+$G\cap V_i=V_i\setminus B_1(x_i)$,
+\[
+|G\cap V_i|
+=|V_i|-V_1+|B_1(x_i)\setminus V_i|
+\ \ge\ |V_i|-V_1+\operatorname{cap}(h_i).
+\]
+Summing over $i$ and using $\sum_i|V_i|=|\Lambda|=NV_1$ gives
+$|G|\ge\sum_i\operatorname{cap}(h_i)$. The points with $h_i\ge t$ are pairwise at
+distance at least $2t$, so the Hales counting argument of
+Proposition~\ref{prop:tail} gives $\#\{i:h_i\ge t\}\le\theta Nt^{-3}$. Since
+$\operatorname{cap}(h)/V_1$ is decreasing in $h$, this constraint makes the empirical
+distribution of the $h_i$ stochastically smaller than the distribution with tail
+$\min(1,\theta t^{-3})$, whose density is $3\theta t^{-4}$ on
+$[\theta^{1/3},\infty)$, and hence
+\[
+\frac{|G|}{|\Lambda|}
+=\frac{1}{NV_1}\sum_i|G\cap V_i|
+\ \ge\ \frac1N\sum_i\frac{\operatorname{cap}(h_i)}{V_1}
+\ \ge\ 3\theta\int_{\theta^{1/3}}^{1}\frac{2-3t+t^{3}}{4}\,t^{-4}\,dt
+=\Gamma(\theta).
+\]
 \end{proof}
 
 \begin{remark}[the ceiling is a shape loss]
 \label{rem:ceiling}
-Even if the gap-volume bound were improved from the Hales value $6.332\times10^{-4}$ to
-the measured fcc value $\gamma=0.0793$ --- which is itself an open covering problem --- the
-bathtub principle would give only $+0.57\,c_*$. The reason is the shape loss: the bathtub
+Even if the gap-volume bound were improved from the Hales value $6.334\times10^{-4}$ to
+the exact fcc value $\gamma=0.07914$ --- a bound of this strength is itself an open
+covering problem --- the
+bathtub principle would give only $+0.57\,c_*$ for fcc and $+0.67\,c_*$ for bcc. The
+reason is the shape loss: the bathtub
 bound replaces the gap by a ball of the same volume, whereas the gap of a crystal is a thin
-network, for which $\int(d-1)^2$ is $6.9$ times (bcc) or $21.8$ times (fcc) larger than for
+network, for which $\int(d-1)^2$ is $7.2$ times (bcc) or $24$ times (fcc) larger than for
 a ball of the same volume. Thus any gain exceeding $+0.67\,c_*$ must come from a bound on
 the depth profile $|G_t|$ itself, or on the soft gap $Q_r$, and not from a volume bound.
 \end{remark}

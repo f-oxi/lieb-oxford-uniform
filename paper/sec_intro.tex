@@ -31,7 +31,7 @@ C_{\rm LO}\ \le\ C_0-\delta,\qquad \delta>4.83597\times10^{-23}.
 \label{eq:Palsson}
 \end{equation}
 The number $C_0$ is the energy of one electron at the centre of a uniformly charged sphere
-of radius $r_s$ carrying the neutralizing charge, divided by $r_s^{-1}$. The proof of
+of radius $r_s$ carrying the neutralizing charge, divided by $c\,r_s^{-1}$. The proof of
 \eqref{eq:Palsson} starts from the Onsager smearing \cite{Onsager1939}: each electron is
 spread uniformly over a ball of radius $r_s$, and the energy of a configuration
 $X=(x_1,\dots,x_N)$ at uniform density splits exactly as
@@ -61,7 +61,10 @@ volume $NV_1$, $V_1=4\pi/3$, and let
 n(y)=\#\{i:\ |y-x_i|<1\}
 \label{eq:covering}
 \end{equation}
-be the covering function of the unit ion spheres. Our first result is that the remaining
+be the covering function of the unit ion spheres. The index $i$ here and in the
+scale-space sums below runs over the electrons and their periodic images, so that $n(y)$
+counts every image sphere that contains $y$; distances between points of $X$ are
+minimal-image distances on the torus. Our first result is that the remaining
 field energy is bounded below by the Coulomb energy of the excess occupation
 $\rho_0(n-1)$, $\rho_0=1/V_1$:
 \begin{equation}
@@ -100,11 +103,12 @@ P(t)\ \ge\ N\big(1-\theta t^{-3}\big),
 \label{eq:tail}
 \end{equation}
 so that $E_{\rm Coul}\ge c_*N$ with
-$c_*=\int_{\theta^{1/3}}^1 F(t)\,3\theta t^{-4}\,dt$. We evaluate $c_*$ with a
-certified procedure (Theorem~\ref{thm:J}): every step is a rigorous inequality, using
+$c_*=\int_{\theta^{1/3}}^1 F(t)\,3\theta t^{-4}\,dt$. We evaluate $c_*$ with the
+procedure of Theorem~\ref{thm:J}, in which every step is a rigorous inequality: we use
 Jensen's inequality in the scale variable $r$ and in the radial variables, closed-form
 radial integrals, and a lower Riemann sum in $t$. With the parameters
-$e=0.003$, $100$ scale bins, $M=32$, $M_b=16$ and $800$ points in $t$, we obtain
+$e=0.003$, $100$ scale bins, $M=32$, $M_b=16$ and $801$ points in $t$, the double-precision
+evaluation gives
 \begin{equation}
 c_*=1.030398\times10^{-5},
 \qquad
@@ -115,15 +119,17 @@ c_*=1.030398\times10^{-5},
 Our main result (Theorem~\ref{thm:main}) is that for every state of the uniform electron
 gas,
 \begin{equation}
-D[\rho_0]-V_{ee}\ \le\ \Big(C_0-\delta_R\Big)I[\rho_0],
-\qquad
-C_{\rm LO}^{\rm unif}\ \le\ 1.4507761486877 .
+D[\rho_0]-V_{ee}\ \le\ \Big(C_0-\delta_R\Big)I[\rho_0].
 \label{eq:main}
 \end{equation}
-The fully rigorous interval-arithmetic value at reduced resolution is $C_{\rm LO}^{\rm unif}\le 1.45077823943537$ (Remark~\ref{rem:interval}).
+With the certified constant of Remark~\ref{rem:interval} this gives
+$C_{\rm LO}^{\rm unif}\le 1.45077823943537$. The full-resolution double-precision
+evaluation gives the estimate $C_{\rm LO}^{\rm unif}\approx1.4507761486877$, which is not
+certified, because the rounding error of the full-resolution computation is not enclosed
+(Remark~\ref{rem:arith}).
 The decrement $\delta_R$ is far larger than the decrement of \eqref{eq:Palsson}.
 In the normalization $C_{\rm LO}\le (9/10-\varepsilon)(4\pi/3)^{1/3}$ used in
-\cite{YongLi2026,Kolli2026}, our value is $\varepsilon=c_*=1.0304\times10^{-5}$.
+\cite{YongLi2026,Kolli2026}, our value is $\varepsilon=c_*=1.0304\times10^{-5}$ (certified: $\varepsilon\ge9.00698\times10^{-6}$).
 
 Two recent preprints also improve on \cite{Palsson2026}: Yong Li \cite{YongLi2026} proves
 $C_{\rm LO}\le (9/10-6\times10^{-7})(4\pi/3)^{1/3}$ within P\'alsson's charge-level
@@ -154,23 +160,24 @@ the main result because it is the statement we can prove.
 \subsection{Negative results and the reduction theorem}
 
 The remaining gap between $c_*$ and the value of $E_{\rm Coul}$ for the bcc crystal is a
-factor $269$, of which $127$ is the crystalline part: our two-point bound reaches only
-$1/127$ of the pair sum of the crystal. We prove three negative results that close off
+factor $269$, of which $128$ is the crystalline part: our two-point bound reaches only
+$1/128$ of the pair sum of the crystal. We prove three negative results that close off
 directions of improvement.
 
 First (Proposition~\ref{prop:turan}), the tail bound \eqref{eq:tail} is the infimum at
 every scale: there is an explicit $\varepsilon$-dimer family with
-$P(t_0)\to N(1-\theta t_0^{-3})$ as the number of dimers per representative tends to zero.
+$P_n(t_0)/N_n\to 1-\theta t_0^{-3}$ as the dimer length $\rho_n=t_0\delta_n/2$ tends to
+zero.
 Consequently no pointwise improvement of \eqref{eq:tail} is possible, and the corresponding
 relaxation is already optimal.
 
 Second (Remark~\ref{prop:diag}), the scale-space diagonal-term route yields at most
-$2.9\times10^{-9}$, which is $3\times10^{-4}$ times $c_*$.
+$3.04\times10^{-9}$, which is $3\times10^{-4}$ times $c_*$.
 
-Third (Proposition~\ref{prop:bathtub}), the gap-side contribution is capped: even if the
-gap-volume bound were improved to the measured fcc value, the bathtub principle gives at
-most $+0.57\,c_*$. Thus any substantial improvement must come from a bound on the depth
-profile of the gap, or from the crystalline part.
+Third (Proposition~\ref{prop:bathtub}), a volume-only bound on the gap side is capped: even
+if the gap-volume bound were improved to the crystal values, the bathtub principle
+would give at most $+0.67\,c_*$ (fcc: $+0.57\,c_*$). Thus any substantial improvement must
+come from a bound on the depth profile of the gap, or from the crystalline part.
 
 For the crystalline part we prove a reduction theorem (Theorem~\ref{thm:reduce}): for a
 maximal $2t_0$-separated subset $S$ of the configuration, let
@@ -184,12 +191,15 @@ be its directional covering constant. Then
 \big(1-\theta t_0^{-3}(1+\delta)^{-3}\big)\,\Phi(t_0,\delta;c,\eta),
 \label{eq:reduce}
 \end{equation}
-with $\Phi$ explicit. For an ideal fcc packing $c=\sqrt{2/3}$ and the right-hand side is
-$455\,c_*$; for a simple cubic packing $c=1/\sqrt3$ it is $12\,c_*$; with no structural
-information it is $0.43\,c_*$, which is worse than the linear-programming bound. Thus the
-crystalline factor is equivalent to a lower bound on $c(S)$, and we exhibit a
-body-centred-cubic counterexample (Proposition~\ref{prop:bcc}) showing that a stability
-hypothesis must cover separated sets that are far from optimal.
+with $\Phi$ explicit. For an ideal fcc packing $c=1/\sqrt2$ and the right-hand side,
+maximized over $(t_0,\delta)$ with $\delta\le0.72$, is $110\,c_*$; for a simple cubic
+packing $c=1/\sqrt3$ it is $12\,c_*$; if one also minimizes over $(\delta,c)$ it is
+$0.43\,c_*$, which is worse than the linear-programming bound. Thus a
+lower bound $c(S)\gtrsim0.72$, together with a control of $\delta$, would suffice for the
+crystalline factor; the ideal fcc value $1/\sqrt2$ reaches $86\%$ of it. The converse is
+not proved.
+We also exhibit a body-centred-cubic counterexample (Proposition~\ref{prop:bcc}) showing
+that a stability hypothesis must cover separated sets that are far from optimal.
 
 \subsection{Organisation}
 

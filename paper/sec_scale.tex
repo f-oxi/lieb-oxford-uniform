@@ -5,14 +5,19 @@
 
 For $r>0$ define the smoothed covering function
 \begin{equation}
-n_r(z)=\frac{1}{V_r}\sum_{i=1}^N \big|B_r(z)\cap B_1(x_i)\big|
-=\sum_{i=1}^N\alpha_r\big(|z-x_i|\big),
+\begin{aligned}
+n_r(z)&=\frac{1}{V_r}\sum_{i=1}^N\sum_{\lambda\in\mathcal L}
+\big|B_r(z)\cap B_1(x_i+\lambda)\big|\\
+&=\sum_{i=1}^N\sum_{\lambda\in\mathcal L}\alpha_r\big(|z-x_i-\lambda|\big),
 \qquad
 \alpha_r(\rho)=\frac{|B_r(z)\cap B_1(0)|}{V_r}\Big|_{|z|=\rho}.
+\end{aligned}
 \label{eq:nr}
 \end{equation}
 Thus $\alpha_r(\rho)\in[0,1]$ is the fraction of the ball $B_r(z)$ that lies inside a unit
-ion sphere at distance $\rho$, and $\alpha_r$ is decreasing in $\rho$.
+ion sphere at distance $\rho$, and $\alpha_r$ is decreasing in $\rho$. The scale-space
+identity below is the ball decomposition of the Coulomb potential of Fefferman and
+de la Llave \cite{FDL1986}, used here in the periodic setting.
 
 \begin{theorem}[scale-space identity]
 \label{thm:scale}
@@ -25,14 +30,14 @@ E_{\rm Coul}\big(\rho_0(n-1)\big)
 \end{theorem}
 
 \begin{proof}
-For $x\ne y$ the sphere representation
+For $x\ne y$ the sphere representation of Fefferman and de la Llave \cite{FDL1986},
 \begin{equation}
 \frac{1}{|x-y|}
 =\frac{1}{\pi}\int_0^\infty \frac{dr}{r^5}
-\int_\Lambda \mathbf 1_{B_r(z)}(x)\,\mathbf 1_{B_r(z)}(y)\,dz
+\int_{\R^3} \mathbf 1_{B_r(z)}(x)\,\mathbf 1_{B_r(z)}(y)\,dz
 \label{eq:sphere}
 \end{equation}
-holds, because $\int_\Lambda \mathbf 1_{B_r(z)}(x)\mathbf 1_{B_r(z)}(y)\,dz$ is the volume
+holds, because $\int_{\R^3} \mathbf 1_{B_r(z)}(x)\mathbf 1_{B_r(z)}(y)\,dz$ is the volume
 of the lens $B_r(x)\cap B_r(y)$, namely
 $\frac{4\pi}{3}r^3-\pi|x-y|r^2+\frac{\pi}{12}|x-y|^3$ for $2r\ge |x-y|$, and the integral
 over $r$ evaluates to $1/|x-y|$. Substituting \eqref{eq:sphere} into
@@ -45,10 +50,17 @@ $E_{\rm Coul}=\frac12\iint \rho_0^2 m(x)m(y)/|x-y|$ with $m=n-1$, and using
 =\frac{\rho_0^2(4\pi/3)^2r^6}{2\pi r^5}
 =\frac{r}{2\pi},
 \]
-gives \eqref{eq:scale2}. On the torus the sphere representation is understood with the
-periodic images of $x$ and $y$, so that the inner integral is the volume of the lens of
-the two nearest images; Fubini applies because $|m|\le N$ and
-$\iint|m(x)m(y)|/|x-y|\,dx\,dy<\infty$.
+gives \eqref{eq:scale2} in the infinite-space case. On the torus \eqref{eq:sphere} is not
+used literally, since the periodic kernel is not $1/|x-y|$; \eqref{eq:scale2} is verified
+by Parseval. With $\widehat m(k)=|\Lambda|^{-1}\int_\Lambda m\,e^{-ik\cdot x}\,dx$, so
+that $\int_\Lambda|f|^2=|\Lambda|\sum_k|\widehat f(k)|^2$, one has $\widehat m(0)=0$ and
+$\int_{B_r}e^{-ik\cdot x}\,dx=4\pi(\sin|k|r-|k|r\cos|k|r)/|k|^3$; hence both sides of
+\eqref{eq:scale2} equal
+\[
+\frac{9|\Lambda|}{8\pi}\sum_{k\ne0}\frac{|\widehat m(k)|^2}{|k|^2},
+\]
+the scale integral being $\int_0^\infty(\sin s-s\cos s)^2s^{-5}\,ds=1/4$. The sum
+converges because $|k|\ge2\pi/L$ for $k\ne0$ and $m\in L^2(\Lambda)$.
 \end{proof}
 
 Since $\alpha_r(\rho)\le \min(1,r^{-3})$, we have $\alpha_r(\rho_1)+\alpha_r(\rho_2)<1$
@@ -95,7 +107,7 @@ for $k\ge 1$, while for $k=0$ both sides vanish. This proves \eqref{eq:lemP}.
 
 Let $x_1,x_2$ be at distance $2h$ and define
 \begin{equation}
-\Psi(r,h)=\int_\Lambda
+\Psi(r,h)=\int_{\R^3}
 \Big(\alpha_r\big(|z-x_1|\big)+\alpha_r\big(|z-x_2|\big)-1\Big)_+^2\,dz .
 \label{eq:Psi}
 \end{equation}
@@ -128,15 +140,28 @@ The function $F$ is nonnegative, decreasing in $h$, and vanishes for $h\ge 1$.
 \end{theorem}
 
 \begin{proof}
-With $a_i(z)=\alpha_r(|z-x_i|)$ we have $n_r(z)-1=\sum_i a_i(z)-1$, so
-Lemma~\ref{lem:P} gives, pointwise in $z$,
+Put $a_{i,\lambda}(z)=\alpha_r\big(|z-x_i-\lambda|\big)$ for $\lambda\in\mathcal L$. By
+\eqref{eq:nr}, $n_r(z)-1=\sum_{i,\lambda}a_{i,\lambda}(z)-1$, and for each $z$ only
+finitely many of the $a_{i,\lambda}(z)$ are nonzero. Lemma~\ref{lem:P} applied pointwise
+to this family, with the pairs of images of one site dropped, gives
 \[
 \big(n_r(z)-1\big)^2
-\ge \Big(\sum_i a_i(z)-1\Big)_+^2
-\ge \sum_{i<j}\big(a_i(z)+a_j(z)-1\big)_+^2 .
+\ \ge\ \Big(\sum_{i,\lambda}a_{i,\lambda}(z)-1\Big)_+^2
+\ \ge\ \sum_{i<j}\sum_{\lambda,\mu}
+\Big(a_{i,\lambda}(z)+a_{j,\mu}(z)-1\Big)_+^2 .
 \]
-Integrating over $z$ and using \eqref{eq:scale2} together with
-$\int_0^\infty\ge\int_0^{R_{\max}}$ gives \eqref{eq:Fdef}.
+All terms are nonnegative, so the sums and the integral may be interchanged. Integrating
+over $z\in\Lambda$ and substituting $w=z-\lambda$, the translates
+$\Lambda-\lambda$, $\lambda\in\mathcal L$, tile $\R^3$, and therefore
+\[
+\int_\Lambda\big(n_r(z)-1\big)^2\,dz
+\ \ge\ \sum_{i<j}\sum_{\nu\in\mathcal L}\Psi\big(r,h_{ij,\nu}\big)
+\ \ge\ \sum_{i<j}\Psi(r,h_{ij}),
+\]
+where $\Psi$ is the $\R^3$ integral \eqref{eq:Psi}, $h_{ij,\nu}=|x_i-x_j-\nu|/2$ and
+$h_{ij}=\min_\nu h_{ij,\nu}$ is the minimal-image half-distance; the last step keeps
+the nearest image, using $\Psi\ge0$. Integrating over $r$ and using \eqref{eq:scale2}
+together with $\int_0^\infty\ge\int_0^{R_{\max}}$ gives \eqref{eq:Fdef}.
 
 For the monotonicity, write $f_r(z)=\alpha_r(|z|)$, which is radially decreasing, and put
 $d=|x_1-x_2|=2h$. For $u,v\in[0,1]$ the area of

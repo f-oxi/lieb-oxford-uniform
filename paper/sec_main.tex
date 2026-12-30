@@ -13,16 +13,21 @@ For every state of the uniform electron gas at density $\rho_0$,
 \begin{equation}
 D[\rho_0]-V_{ee}\ \le\ \big(C_0-\delta_R\big)\,I[\rho_0],
 \qquad
-\delta_R=\frac{c_*}{c}=1.6610\times10^{-5},
+\delta_R=\frac{c_*}{c},
 \label{eq:main2}
 \end{equation}
-with $c_*=1.0304\times10^{-5}$ given by \eqref{eq:num}. Equivalently,
+where $c_*$ is any constant for which Corollary~\ref{cor:LP} and Theorem~\ref{thm:J} hold.
+With the certified constant of Remark~\ref{rem:interval},
 \begin{equation}
-C_{\rm LO}^{\rm unif}\ \le\ C_0-\delta_R=1.4507761486877 .
+\delta_R\ \ge\ 1.45191794557\times10^{-5},
+\qquad
+C_{\rm LO}^{\rm unif}\ \le\ C_0-\delta_R\ \le\ 1.45077823943537 .
 \label{eq:main3}
 \end{equation}
-With the conservative constant \eqref{eq:conservative},
-$C_{\rm LO}^{\rm unif}\le 1.4507761503$. With the reduced-resolution parameters of Remark~\ref{rem:interval} the same proof gives the fully rigorous bound $C_{\rm LO}^{\rm unif}\le 1.45077823943537$.
+The full-resolution evaluation \eqref{eq:num} gives the double-precision estimate
+$c_*=1.0304\times10^{-5}$, $\delta_R=1.6610\times10^{-5}$ and
+$C_0-\delta_R=1.4507761486877$; this is not a certified bound, because the rounding error
+of the full-resolution computation is not enclosed (Remark~\ref{rem:arith}).
 \end{theorem}
 
 \begin{proof}
@@ -41,13 +46,15 @@ D[\rho_0]-V_{ee}
 
 \begin{remark}[comparison]
 \label{rem:compare}
-The decrement $\delta_R=1.6610\times10^{-5}$ is $3.4\times10^{17}$ times the decrement
-$\delta>4.83597\times10^{-23}$ of \eqref{eq:Palsson}. In the normalization
+The full-resolution estimate $\delta_R=1.6610\times10^{-5}$ is $3.4\times10^{17}$ times
+the decrement $\delta>4.83597\times10^{-23}$ of \eqref{eq:Palsson}, and the certified
+value $1.4519\times10^{-5}$ is $3.0\times10^{17}$ times it. In the normalization
 $C_{\rm LO}\le (9/10-\varepsilon)(4\pi/3)^{1/3}$, our value is
-$\varepsilon=c_*=1.0304\times10^{-5}$, whereas the best value announced for the full
+$\varepsilon=c_*=1.0304\times10^{-5}$ (certified: $\varepsilon\ge9.00698\times10^{-6}$),
+whereas the best value announced for the full
 constant is $\varepsilon=6.095\times10^{-7}$ \cite{Kolli2026}, obtained from the
-$\varepsilon=6\times10^{-7}$ of \cite{YongLi2026}. Thus our decrement is $17$ times larger,
-although it is proved for the uniform-density case.
+$\varepsilon=6\times10^{-7}$ of \cite{YongLi2026}. Thus our decrement is $17$ times larger
+(certified: $15$ times larger), although it is proved for the uniform-density case.
 \end{remark}
 
 \subsection{Extension to general densities}

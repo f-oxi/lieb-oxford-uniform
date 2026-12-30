@@ -18,6 +18,15 @@ power of $r_s$.
 Let $\Lambda$ be a periodic box of volume $|\Lambda|=NV_1$, and let
 $X=\{x_1,\dots,x_N\}\subset\Lambda$ be a configuration of distinct points. All potentials
 are periodic with mean zero, and all integrals are over $\Lambda$ unless stated otherwise.
+We write $\mathcal L$ for the lattice of periods of the box, so that the translates
+$\Lambda+\lambda$, $\lambda\in\mathcal L$, tile $\R^3$. The sums over the electrons in
+\eqref{eq:V} and \eqref{eq:LR}, and the maximum in \eqref{eq:V}, include the periodic
+images $x_i+\lambda$ (so the cells $A_i$ in \eqref{eq:LR} are indexed by images as
+well, and form a partition of $\Lambda$); the covering function \eqref{eq:covering} counts the ion spheres of the same
+family. The per-electron energies $E_1(x_i)$ in \eqref{eq:split} are not image sums.
+Distances between points of $X$ are minimal-image distances,
+$|x_i-x_j|=\min_{\lambda\in\mathcal L}|x_i-x_j-\lambda|$, and $\dist(y,X)$ is the
+distance from $y$ to the periodic set $\{x_i+\lambda\}$.
 We write $B_r(z)$ for the ball of radius $r$ centred at $z$ and $V_r=|B_r|$.
 
 \subsection{The ion-sphere decomposition}
@@ -87,8 +96,10 @@ where $G=\{y:n(y)=0\}$ is the gap. For a charge density $m$ with $\int_\Lambda m
 write
 \begin{equation}
 E_{\rm Coul}(m)=\frac{1}{8\pi}\int_\Lambda|\nabla W|^2\,dy
-=\frac12\iint_{\Lambda\times\Lambda}\frac{m(x)m(y)}{|x-y|}\,dx\,dy ,
+=\frac12\iint_{\Lambda\times\Lambda}m(x)m(y)\,V_{\rm per}(x-y)\,dx\,dy ,
 \qquad -\Delta W=4\pi m .
 \label{eq:Ecoul}
 \end{equation}
-The excess occupation is $m=\rho_0(n-1)$, which is neutral by \eqref{eq:gapident}.
+where $V_{\rm per}$ is the mean-zero periodic Coulomb kernel, whose Fourier coefficients
+are $4\pi/|k|^2$ for $k\ne0$. The excess occupation is $m=\rho_0(n-1)$, which is neutral
+by \eqref{eq:gapident}.

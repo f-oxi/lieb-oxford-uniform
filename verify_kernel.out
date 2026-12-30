@@ -1,6 +1,0 @@
-== 1. kernel check: exit=0 messages=''
-== 2. axioms: exit=0 theorems=16 non-clean lines=0
-== 3. mutation M1 term[400] -> -1e40      exit=1 expects a false-proposition error mentioning ['cstarCeil', 'sumTerms terms'] -> OK
-== 3. mutation M2 sq18Hi - 1e-15          exit=1 expects a false-proposition error mentioning ['sq18Hi'] -> OK
-== 3. mutation M3 bound claim tighter     exit=1 expects a false-proposition error mentioning ['boundHi'] -> OK
-VERIFY_KERNEL_PASS

@@ -6,7 +6,7 @@ open scoped BigOperators
 /-!
 # 三条“方向”陈述的 ℝ 版本（Mathlib 重述）
 
-来自 `MATHLIB_PORT_TASK.md` 第 3 节。以下定义与 9 条陈述保持任务书原样；
+以下定义与 10 条陈述按作者准备的规格说明（未随本仓库发布）原样给出；
 证明已在 Mathlib v4.36.0 / Lean 4.36.0 下完成并通过 `lake env lean port/Port.lean`。
 -/
 

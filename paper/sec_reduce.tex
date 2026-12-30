@@ -13,10 +13,14 @@ c(S)=\min_{x\in S}c(x).
 \label{eq:cSdef}
 \end{equation}
 Thus $c(S)$ measures how well the directions to the nearby points of $S$ cover the sphere.
+The maximum in \eqref{eq:cSdef} is over the points of $S$ within $D_*$ of $x$; if there are
+none we set $c(x)=-\infty$.
 For the fcc lattice the twelve nearest-neighbour directions are the vertices of a
-cuboctahedron, whose covering radius is $35.26^\circ$, so
-$c_{\rm fcc}=\cos 35.26^\circ=\sqrt{2/3}=0.81650$; for the simple cubic lattice
-$c_{\rm sc}=1/\sqrt3=0.57735$.
+cuboctahedron. The largest angle between a direction and the nearest of these twelve
+directions is $45^\circ$, attained along the cubic axes, so
+$c_{\rm fcc}=\cos45^\circ=1/\sqrt2=0.70711$; the value $\sqrt{2/3}=0.81650$ is the
+constant of the eighteen directions of the first two shells. For the simple cubic
+lattice $c_{\rm sc}=1/\sqrt3=0.57735$.
 
 \subsection{The reduction theorem}
 
@@ -45,7 +49,7 @@ u_\pm=Dc\pm\sqrt{D^2c^2-(D^2-1)},\qquad
 w(u)=\sqrt{D^2+u^2-2Duc}.
 \label{eq:wdef}
 \end{equation}
-If the discriminant in \eqref{eq:wdef} is nonpositive, $\Phi$ degenerates to
+If the discriminant in \eqref{eq:wdef} is nonpositive, or if $c=-\infty$, $\Phi$ degenerates to
 $\min_{u\in[0,1)}F(t_0u)=F(t_0)$.
 \end{theorem}
 
@@ -62,7 +66,9 @@ $N(1-\theta t_0^{-3}(1+\delta)^{-3})$.
 
 (iii) \emph{Extra pairs.} Suppose $u_z>u_-$. By the definition of $c(S)$ there is
 $y\in S\setminus\{x_z\}$ with $|y-x_z|\le d_S(1+\eta)$ and
-$\cos\angle(v,y-x_z)\ge c$, where $v=(z-x_z)/d_z$. Then
+$\cos\angle(v,y-x_z)\ge c$, where $v=(z-x_z)/d_z$. Since $S$ is $d_S$-separated,
+$d_S\le|y-x_z|\le d_S(1+\eta)$; moreover $d_zc\le d_z<2t_0\le d_S$, so
+$t\mapsto t^2-2td_zc$ is increasing on $[d_S,\infty)$. Therefore
 \begin{align}
 |z-y|^2
 &=|y-x_z|^2+d_z^2-2|y-x_z|d_z\cos\angle(v,y-x_z)\nonumber\\
@@ -78,24 +84,41 @@ way are distinct: the satellite end determines the pair, and $y\ne x_z$.
 number of satellites gives \eqref{eq:reduce2}.
 \end{proof}
 
+\begin{remark}[the reduction is one-way]
+\label{rem:oneway}
+Theorem~\ref{thm:reduce} is a one-way estimate: a lower bound on $c(S)$, together with a
+control of $\delta$, gives a lower bound on the pair sum in \eqref{eq:reduce2}. No converse
+is proved. The conversion table below shows that the crystalline factor ($128$) would be
+covered by $c(S)\gtrsim0.72$ with $\eta=0$, while the ideal fcc value $c=1/\sqrt2$ gives
+$110\,c_*$; the reduction is therefore quantitative rather than an equivalence.
+\end{remark}
+
 \subsection{How much the directional constant buys}
 
-With $\eta=0$ and maximizing over $(t_0,\delta)$:
+With $\eta=0$ and maximizing over $(t_0,\delta)$ with $\delta\in[0,0.72]$:
 
 \begin{center}
 \begin{tabular}{rlrrr}
 \toprule
 $c$ & local structure & bound & relative to $c_*$ & $(t_0^*,\delta^*)$\\
 \midrule
-$0.81650$ & ideal fcc & $4.6859\times10^{-3}$ & $454.8$ & $(0.9047,0.200)$\\
 $0.75$    &             & $2.0618\times10^{-3}$ & $200.1$ & $(0.9047,0.160)$\\
+$0.70711$ & ideal fcc & $1.1378\times10^{-3}$ & $110.4$ & $(0.9047,0.140)$\\
 $0.70$    &             & $1.0248\times10^{-3}$ & $99.5$  & $(0.9047,0.140)$\\
 $0.65$    &             & $4.6692\times10^{-4}$ & $45.3$  & $(0.9047,0.120)$\\
-$0.57735$ & sc          & $1.2591\times10^{-4}$ & $12.2$  & $(0.9047,0.100)$\\
+$0.57735$ & sc          & $1.2579\times10^{-4}$ & $12.2$  & $(0.9047,0.100)$\\
 $\le0.50$ & no structure & $1.2289\times10^{-4}$ & $11.9$ & $(0.9047,0.720)$\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+Here $\delta$ is restricted to $[0,0.72]$. When the discriminant in \eqref{eq:wdef} is
+nonpositive, that is for $\delta\ge1/\sqrt{1-c^2}-1$, the bound is the crude one,
+$(1-\theta t_0^{-3}(1+\delta)^{-3})F(t_0)$, independently of $c$; its supremum over
+$t_0$ and over all $\delta\ge0$ is $F(\theta^{1/3})=14.8\,c_*$. The restriction to
+$[0,0.72]$ therefore does not affect the rows with $c\ge0.65$, whose maxima lie at
+$\delta\le0.16$, and the last row of this table is the crude bound at the upper end of
+the range.
 
 For the ideal fcc case at $t_0=\theta^{1/3}$ the dependence on $\delta$ is
 \begin{center}
@@ -103,35 +126,39 @@ For the ideal fcc case at $t_0=\theta^{1/3}$ the dependence on $\delta$ is
 \toprule
 $\delta$ & $u_-$ & $\Phi$ & bound\\
 \midrule
-$0.00$ & $0.0000$ & $1.8835\times10^{-2}$ & $0$\\
-$0.05$ & $0.0620$ & $1.7167\times10^{-2}$ & $2.3375\times10^{-3}$ ($226.9\,c_*$)\\
-$0.10$ & $0.1257$ & $1.5265\times10^{-2}$ & $3.7962\times10^{-3}$ ($368.4\,c_*$)\\
-$0.15$ & $0.1912$ & $1.3222\times10^{-2}$ & $4.5284\times10^{-3}$ ($439.5\,c_*$)\\
-$0.19$ & $0.2450$ & $1.1539\times10^{-2}$ & $4.6916\times10^{-3}$ ($455.3\,c_*$)\\
-$0.25$ & $0.3284$ & $9.0562\times10^{-3}$ & $4.4194\times10^{-3}$ ($428.9\,c_*$)\\
-$0.40$ & $0.5543$ & $3.7896\times10^{-3}$ & $2.4086\times10^{-3}$ ($233.8\,c_*$)\\
-$0.60$ & $0.9234$ & $4.7435\times10^{-4}$ & $3.5854\times10^{-4}$ ($34.8\,c_*$)\\
+$0.00$ & $0.0000$ & $6.4135\times10^{-3}$ & $0$\\
+$0.05$ & $0.0726$ & $5.3527\times10^{-3}$ & $7.2884\times10^{-4}$ ($70.7\,c_*$)\\
+$0.10$ & $0.1493$ & $4.3030\times10^{-3}$ & $1.0701\times10^{-3}$ ($103.9\,c_*$)\\
+$0.14$ & $0.2143$ & $3.5006\times10^{-3}$ & $1.1378\times10^{-3}$ ($110.4\,c_*$)\\
+$0.19$ & $0.3011$ & $2.5888\times10^{-3}$ & $1.0525\times10^{-3}$ ($102.1\,c_*$)\\
+$0.25$ & $0.4162$ & $1.6662\times10^{-3}$ & $8.1311\times10^{-4}$ ($78.9\,c_*$)\\
+$0.40$ & $0.8485$ & $3.5889\times10^{-4}$ & $2.2810\times10^{-4}$ ($22.1\,c_*$)\\
+$0.60$ & --- & $1.5294\times10^{-4}$ & $1.1560\times10^{-4}$ ($11.2\,c_*$)\\
 \bottomrule
 \end{tabular}
 \end{center}
 The two branches of Theorem~\ref{thm:reduce} compete: the satellite factor
 $1-\theta t_0^{-3}(1+\delta)^{-3}$ increases with $\delta$, while $\Phi$ decreases.
+With $c=1/\sqrt2$ the discriminant in \eqref{eq:wdef} is nonpositive for
+$\delta\ge\sqrt2-1=0.4142$, where $\Phi$ degenerates to $F(t_0)$; there the bound is
+$(1-(1+\delta)^{-3})F(\theta^{1/3})$, rising from $9.6\,c_*$ to $11.9\,c_*$ at
+$\delta=0.72$.
 
-If $c$ degrades to $\sqrt{2/3}-\varepsilon_1$ and the nearest-neighbour distances vary
+If $c$ degrades to $1/\sqrt2-\varepsilon_1$ and the nearest-neighbour distances vary
 by $\varepsilon_2$, the bound degrades as follows:
 \begin{center}
 \begin{tabular}{rrrr}
 \toprule
 $\varepsilon_1$ & $\varepsilon_2$ & bound & relative to $c_*$\\
 \midrule
-$0$    & $0$    & $4.6857\times10^{-3}$ & $454.7$\\
-$0.05$ & $0$    & $2.5502\times10^{-3}$ & $247.5$\\
-$0.10$ & $0$    & $1.3019\times10^{-3}$ & $126.4$\\
-$0.20$ & $0$    & $2.6131\times10^{-4}$ & $25.4$\\
-$0$    & $0.05$ & $3.7267\times10^{-3}$ & $361.7$\\
-$0$    & $0.10$ & $2.8928\times10^{-3}$ & $280.7$\\
-$0.05$ & $0.05$ & $1.9483\times10^{-3}$ & $189.1$\\
-$0.10$ & $0.10$ & $6.5691\times10^{-4}$ & $63.8$\\
+$0$    & $0$    & $1.1378\times10^{-3}$ & $110.4$\\
+$0.05$ & $0$    & $5.2495\times10^{-4}$ & $50.9$\\
+$0.10$ & $0$    & $2.2050\times10^{-4}$ & $21.4$\\
+$0.20$ & $0$    & $1.2289\times10^{-4}$ & $11.9$\\
+$0$    & $0.05$ & $8.1606\times10^{-4}$ & $79.2$\\
+$0$    & $0.10$ & $5.6166\times10^{-4}$ & $54.5$\\
+$0.05$ & $0.05$ & $3.5206\times10^{-4}$ & $34.2$\\
+$0.10$ & $0.10$ & $1.2289\times10^{-4}$ & $11.9$\\
 $0.20$ & $0.20$ & $1.2289\times10^{-4}$ & $11.9$\\
 \bottomrule
 \end{tabular}
@@ -155,8 +182,8 @@ $c(S)$.
 
 \begin{proposition}
 \label{prop:bcc}
-For the bcc crystal at density $1$ and $t_0=\theta^{1/3}$, a maximal $2t_0$-separated
-subset is a simple cubic sublattice with $k=N/2$ points. Its packing density is
+For the bcc crystal at density $1$ and $t_0=\theta^{1/3}$, there is a maximal
+$2t_0$-separated subset which is a simple cubic sublattice with $k=N/2$ points. Its packing density is
 $\frac12 t_0^3=0.3702\ll\theta$, and its directional covering constant is
 $c=1/\sqrt3$. The bound of Theorem~\ref{thm:reduce} is then
 $1.2059\times10^{-4}=11.7\,c_*$, whereas the actual pair sum is
@@ -181,7 +208,7 @@ A local stability version of Hales' theorem would say: for every $\varepsilon_0>
 $\eta_0(\varepsilon_0)>0$ such that every packing of balls of radius $d_S/2$ with density
 at least $\theta-\eta_0$ satisfies
 \[
-c(S)\ \ge\ \sqrt{2/3}-\varepsilon_1(\eta_0),
+c(S)\ \ge\ 1/\sqrt2-\varepsilon_1(\eta_0),
 \qquad
 \text{nearest-neighbour distances}\in[d_S,d_S(1+\varepsilon_2(\eta_0))].
 \]

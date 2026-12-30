@@ -39,6 +39,10 @@ which is $P(t)$, satisfies
 \[
 P(t)\ \ge\ N-\alpha_{\max}=N\big(1-\theta t^{-3}\big).
 \]
+The same argument gives \eqref{eq:tail2} for every $t$ with $\theta t^{-3}\ge1/2$, that is for
+$t\le(2\theta)^{1/3}=1.13985\ldots$. The upper limit $1+r$ in \eqref{eq:Phi} is therefore covered
+for $r\le(2\theta)^{1/3}-1=0.13985\ldots$, which includes $r_0=3.2851\times10^{-3}$ and every
+$r$ at which $\Phi$ is used as a lower bound in Remark~\ref{prop:diag}.
 \end{proof}
 
 \begin{corollary}
@@ -170,7 +174,7 @@ e=0.003,\qquad K=100\ \text{bins in }r,\qquad M=32,\qquad M_b=16,
 \qquad n_h=800,
 \label{eq:params}
 \end{equation}
-and $801$ points in $t$ on $[\theta^{1/3},1]$, the certified value is
+and $801$ points in $t$ on $[\theta^{1/3},1]$, the double-precision evaluation gives
 \begin{equation}
 c_*=1.030398\times10^{-5},
 \qquad
@@ -183,7 +187,7 @@ The convergence in $n_h$ and the corresponding values for the weaker packing con
 \begin{center}
 \begin{tabular}{rrrrr}
 \toprule
-$n_h$ & $c_*$ (certified) & $\delta_R$ & $C_0-\delta_R$ & packing constant\\
+$n_h$ & $c_*$ (double precision) & $\delta_R$ & $C_0-\delta_R$ & packing constant\\
 \midrule
 $50$  & $9.8934\times10^{-6}$ & $1.5948\times10^{-5}$ & $1.4507768106016$ & Hales\\
 $100$ & $1.0113\times10^{-5}$ & $1.6302\times10^{-5}$ & $1.4507764561540$ & Hales\\
@@ -195,10 +199,10 @@ $800$ & $1.0304\times10^{-5}$ & $1.6610\times10^{-5}$ & $1.4507761486877$ & Hale
 \end{center}
 The differences decrease by a factor close to $2$ at each doubling, so the remaining
 $t$-discretization error is approximately $2.7\times10^{-8}$, that is, $0.27\%$. Halving
-the grid spacing to $e=0.0015$ increases the certified value by $0.36\%$, consistent with
-an $O(e)$ boundary loss of $0.70\%$ at $e=0.003$. The extrapolated continuum value is
-$c_*^\infty\approx1.041\times10^{-5}$, so the certified constant is $99.1\%$ of the
-non-rigorous midpoint estimate $1.0395\times10^{-5}$.
+the grid spacing to $e=0.0015$ increases the value by $0.36\%$, consistent with
+an $O(e)$ boundary loss of $0.70\%$ at $e=0.003$. The non-rigorous midpoint estimate at the
+finer spacing $e=0.0015$ is $1.041\times10^{-5}$, and the double-precision value is
+$99.1\%$ of the midpoint estimate $1.0395\times10^{-5}$ at $e=0.003$.
 
 The certification was checked against direct numerical integration: the closed form
 \eqref{eq:J} agrees with quadrature to a relative error of at most $9.2\times10^{-10}$;
@@ -210,7 +214,7 @@ $1.5257\times10^{-4}$, $8.5454\times10^{-5}$, $3.2692\times10^{-5}$,
 $8.3197\times10^{-6}$, $7.6453\times10^{-7}$ and $5.4601\times10^{-9}$ at
 $h=0.9047,0.92,0.94,0.96,0.98,0.995$.
 
-With the elementary packing constants one obtains, at $n_h=800$,
+With the elementary packing constants one obtains
 \begin{center}
 \begin{tabular}{lrrrr}
 \toprule
@@ -222,25 +226,31 @@ Lemma S12 of \cite{Palsson2026} & $25/27$ & $2.8415\times10^{-8}$ & $4.5805\time
 \bottomrule
 \end{tabular}
 \end{center}
+The Hales row is the $n_h=800$ value; the two weaker packing constants are evaluated at
+$n_h=50$.
 
 \begin{remark}[arithmetic]
 \label{rem:arith}
-The inequalities \eqref{eq:J1}--\eqref{eq:cert} are rigorous in exact arithmetic. The
-implementation uses IEEE double precision; the accumulated rounding error is of relative
-size at most $10^{-11}$, which is nine orders of magnitude below the discretization losses
-quantified above. The interval-arithmetic implementation of Remark~\ref{rem:interval}
-brackets the double-precision values at identical parameters, with a relative width of
-$1.3\times10^{-11}$. Discounting the double-precision value by this bound gives the conservative value
+The inequalities \eqref{eq:J1}--\eqref{eq:cert} are rigorous in exact arithmetic, but the
+implementation uses IEEE double precision, and the rounding error of the full-resolution
+computation is not enclosed. The interval-arithmetic implementation of
+Remark~\ref{rem:interval} was compared with the double-precision values only at four values
+of $h$, where the intervals bracket the double-precision values with a relative width of
+$1.3\times10^{-11}$; a global enclosure would require bracketing all $801$ values of $h$
+and the sum \eqref{eq:cert}. Discounting the double-precision value by the relative width
+observed at those four points changes it by only $1.3\times10^{-11}$ relatively, which is
+invisible at the printed precision; rounding $c_*$ down to five significant figures and
+recomputing $\delta_R$ and $C_0-\delta_R$ from the rounded value gives the estimate
 \begin{equation}
-c_*\ge 1.0303\times10^{-5},
+c_*\approx 1.0303\times10^{-5},
 \qquad
-\delta_R\ge 1.6608\times10^{-5},
+\delta_R\approx 1.6608\times10^{-5},
 \qquad
-C_0-\delta_R\le 1.4507761503 .
+C_0-\delta_R\approx 1.4507761503 ,
 \label{eq:conservative}
 \end{equation}
-The fully rigorous interval-arithmetic value, computed at reduced resolution, is
-\eqref{eq:rigorous} in Remark~\ref{rem:interval}.
+which is therefore not a certified bound. The certified value is the interval-arithmetic
+value \eqref{eq:rigorous} of Remark~\ref{rem:interval}, computed at reduced resolution.
 \end{remark}
 
 \begin{remark}[independent interval-arithmetic certification]
@@ -263,12 +273,15 @@ C_0-\delta_R\ \le\ 1.45077823943537 ,
 with an interval width of $1.6\times10^{-16}$. The decimals in
 \eqref{eq:rigorous} are truncated for the two lower bounds and rounded up for the
 upper bound, so they hold as stated. This constant is weaker than
-\eqref{eq:conservative}, which rests on the full-resolution double-precision computation;
-the difference is discretization, not rounding. Measured on a coarser $t$-grid
-($n_h=97$) at the same spatial resolution, restoring the boundary subcells of
-\eqref{eq:J2} increases the certified value by $13.6\%$, and the remaining $2.8\%$ to
-\eqref{eq:num} comes from the coarser $e$, $K$ and $n_h$. The implementation is
-\texttt{rigorous\_cert.py}.
+\eqref{eq:conservative}, which is an estimate from the full-resolution double-precision computation;
+the difference is discretization, not rounding. The implementation is \texttt{rigorous\_cert.py}. Measured in double precision with
+\texttt{ln\_overlap5.py} on the uniform coarser $t$-grid with $n_h=97$ intervals at the
+same spatial resolution ($e=3/512$, $M=16$, $K=81$), the value without boundary
+subcells is $8.8454\times10^{-6}$; restoring the boundary subcells of \eqref{eq:J2}
+with $M_b=16$ raises it to $9.9854\times10^{-6}$, that is by $12.9\%$, and the remaining
+$3.2\%$ to \eqref{eq:num} comes from the coarser $e$, $K$, $M$ and $n_h$. With $M_b=32$
+the two figures are $13.4\%$ and $2.7\%$. The finer grid $n_h=780$ of the certified run
+accounts for a further $1.8\%$ between $8.8454\times10^{-6}$ and \eqref{eq:rigorous}.
 
 The rational bookkeeping behind \eqref{eq:rigorous} is also machine-checked. The file
 \texttt{LOcert.lean} uses Lean~4 core only, without Mathlib: it states, as closed

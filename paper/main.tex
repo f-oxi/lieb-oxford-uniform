@@ -40,31 +40,36 @@ form given by P\'alsson [arXiv:2612.12980v1], the energy of a configuration $X$ 
 density splits as $E(X)=\sum_i E_1(x_i)+L(X)+R(X)$, with $L\ge 0$ the overlap energy and
 $R\ge 0$ the remaining field energy, and
 $D[\rho]-V_{ee}=C_0 I[\rho]-\langle L\rangle-\langle R\rangle$. We prove a lower bound
-for $R$. Let $n(y)=\#\{i:\ |y-x_i|<r_s\}$ be the covering function of the ion spheres. We
+for $R$. Let $n(y)=\#\{i:\ |y-x_i|<r_s\}$ be the covering function of the ion spheres, counting the periodic images. We
 show $R(X)\ge E_{\rm Coul}(\rho_0(n-1))$, the Coulomb energy of the excess occupation, so
 that $R$ is at least the entire field energy dropped in the Lieb--Oxford argument. We then
 prove a scale-space identity for this functional and a two-point bound
 $E_{\rm Coul}\ge\sum_{i<j}F(h_{ij})$ with $h_{ij}=|x_i-x_j|/(2r_s)$. Combining it with the
-Tur\'an--Hales tail bound for the pair distribution and a certified evaluation of $F$
-(Jensen's inequality in the scale and radial variables, closed-form radial integrals, and a
-lower Riemann sum in $h$), we obtain $E_{\rm Coul}\ge c_*N$ with
-$c_*=1.0304\times10^{-5}$ at $r_s=1$ in double precision. An independent interval-arithmetic evaluation at reduced resolution, machine-checked in Lean~4, gives the fully rigorous $c_*\ge 9.00698010285\times10^{-6}$. Consequently, for every state of the uniform
+Tur\'an--Hales tail bound for the pair distribution and an evaluation scheme for $F$ in
+which every step is a rigorous inequality (Jensen's inequality in the scale and radial
+variables, closed-form radial integrals, and a lower Riemann sum in $h$), we obtain
+$E_{\rm Coul}\ge c_*N$ with $c_*=1.0304\times10^{-5}$ at $r_s=1$ in double precision. An independent interval-arithmetic evaluation at reduced resolution, machine-checked in Lean~4, gives the fully rigorous $c_*\ge 9.00698010285\times10^{-6}$. Consequently, for every state of the uniform
 electron gas,
 \[
 D[\rho_0]-V_{ee}\le \Big(C_0-\frac{c_*}{c}\Big)I[\rho_0],
 \]
-that is, the uniform-density Lieb--Oxford constant satisfies
-$C_{\rm LO}^{\rm unif}\le 1.4507761486877$ in double precision, and the fully rigorous value is $C_{\rm LO}^{\rm unif}\le 1.45077823943537$. The decrement below the ion-sphere value is
-$\delta_R=c_*/c=1.6610\times10^{-5}$ (rigorously $\delta_R\ge1.45191794557\times10^{-5}$), which is much larger than the decrement
+so that the certified bound is
+$C_{\rm LO}^{\rm unif}\le 1.45077823943537$. The full-resolution double-precision
+evaluation gives the estimate $C_{\rm LO}^{\rm unif}\approx1.4507761486877$, which is not
+certified, because the rounding error of the full-resolution computation is not enclosed.
+The certified decrement below the ion-sphere value is
+$\delta_R\ge1.45191794557\times10^{-5}$ (full-resolution estimate
+$\delta_R=1.6610\times10^{-5}$), which is much larger than the decrement
 proved by P\'alsson and larger than the value announced for the full constant in \cite{Kolli2026}, although our proof is restricted to the uniform-density case. We also
 prove three negative results that close off directions: the Tur\'an tail bound is the
 infimum at every scale, so no pointwise improvement of the pair-count bound is possible;
-the scale-space diagonal-term route yields at most $2.9\times10^{-9}$; and the gap-side
-contribution is capped by the bathtub principle at $+0.67\,c_*$. Finally, we prove a
-reduction theorem: the remaining crystalline factor ($127$) is equivalent to a lower bound
-on the directional covering constant of maximal separated sets, with an explicit conversion
-table, and we exhibit a body-centred-cubic counterexample showing that any stability
-hypothesis must cover non-near-optimal separated sets. The analytic arguments are not formalized in a proof assistant; the Lean certificate covers only the rational bookkeeping.
+the scale-space diagonal-term route yields at most $3.04\times10^{-9}$; and a volume-only
+bound on the gap side is capped by the bathtub principle at $+0.67\,c_*$. Finally, we prove a
+one-way reduction theorem: a lower bound of about $0.72$ on the directional covering
+constant of maximal separated sets, together with a control of the separation defect,
+would supply the remaining crystalline factor ($128$), with an explicit conversion table;
+the ideal fcc value $1/\sqrt2$ gives $110\,c_*$; no converse is proved. We also exhibit a body-centred-cubic counterexample
+showing that a stability hypothesis for near-optimal packings alone would not suffice. The analytic arguments are not formalized in a proof assistant; the Lean certificate covers only the rational bookkeeping.
 \end{abstract}
 
 \input{sec_intro}
@@ -86,8 +91,17 @@ implementation and drafting. The analytic arguments were re-derived by hand and
 independently audited, and the numerical constant was re-certified with an
 independent interval-arithmetic implementation (Remark~\ref{rem:interval}), whose
 rational bookkeeping is machine-checked in Lean~4. The analytic arguments of this paper
-are not formalized in a proof assistant. The submitting author takes full responsibility
+are not formalized in a proof assistant. A separate Mathlib development, produced with
+large language model assistance in an external session to a specification prepared by the
+author, re-proves over $\R$ three directional statements used above; it is a new proof of
+those statements and not a verification of the arguments of this paper
+(Section~\ref{sec:repro}). The submitting author takes full responsibility
 for the contents of this paper.
+
+\subsection*{Acknowledgments}
+We thank Yingao Tang for carrying out the Mathlib port described in Section~\ref{sec:repro}
+in a local Lean~4.36.0 / Mathlib~4.36.0 environment and for providing the build, axiom and
+mutation logs.
 
 \begin{thebibliography}{99}
 
@@ -126,6 +140,11 @@ G.~K. P\'alsson,
 \emph{The Lieb--Oxford constant lies below the ion-sphere value},
 arXiv:2612.12980v1 (2026), with Supplemental Material; Lean~4 verification archive
 \url{https://github.com/scatterer/lieb-oxford-lean-archive}.
+
+\bibitem{FDL1986}
+C.~Fefferman and R.~de la Llave,
+\emph{Relativistic stability of matter. I},
+Rev. Mat. Iberoamericana \textbf{2}, 119 (1986).
 
 \bibitem{Onsager1939}
 L.~Onsager,

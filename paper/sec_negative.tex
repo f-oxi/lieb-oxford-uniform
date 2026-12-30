@@ -54,8 +54,13 @@ Hence the graph $G_{t_0}$ has exactly $c_2$ edges, all of them dimers, and
 \[
 P_n(t_0)=c_2=N\Big(1-\frac{\theta}{(t_0(1+\delta_n))^3}\Big).
 \]
-Finally, $\delta_n\to0$ because $c_2/c_0\to0$ as $n\to\infty$, and
-$\delta_n\sim\theta c_2/(3c_0t_0^3)$.
+Finally, $\delta_n\to0$: with $x_n=c_0t_0^3/\theta$ we have $N=\lceil x_n\rceil+1$, hence
+\[
+(1+\delta_n)^3=\frac{\theta N}{c_0t_0^3}=\frac{N}{x_n}
+=1+\frac{N-x_n}{x_n},\qquad 1\le N-x_n<2,
+\]
+so $\delta_n=\frac{N-x_n}{3x_n}+O(x_n^{-2})\to0$; the dimer length is
+$\rho=t_0\delta_n/2\to0$, while $c_2/c_0\to t_0^3/\theta-1>0$.
 \end{proof}
 
 \begin{remark}[the relaxation is already optimal]
@@ -74,11 +79,12 @@ is not of the form $P(t)\ge B(t)$.
 \begin{remark}[no configuration is extremal at all scales]
 \label{rem:multiscale}
 The family of Proposition~\ref{prop:turan} is extremal at a single scale only. At
-$t_0=0.96$ with $n=8$, the same configuration has $P(t)/N=0.1634=c_2/N$ for all
-$t\le t_0$, and $P(t)/N=7.345$ for $t>t_0(1+\delta)$, whereas the tail bound is $0.2595$:
-the profile jumps by a factor $28$ across the scale $t_0$. The fcc crystal, which is the
+$t_0=0.96$ with $n=8$, the same configuration has $P(t)/N=0.1634=c_2/N$ for
+$\rho/2<t\le t_0$, and, for the uniformly random placement of the satellites used in
+the accompanying script, $P(t)/N=7.345$ at $t=1$, whereas the tail bound is $0.1630$
+at $t_0$ and $0.2595$ at $t=1$: the profile jumps by a factor $45$ across the scale $t_0$. The fcc crystal, which is the
 low-energy configuration, has $P(t)/N=6$ for every $t\in(\theta^{1/3},1]$, which is $23$
-times the tail bound at $t=1$ and more at smaller $t$. The $127$-fold gap between $c_*$ and the pair sum of the crystal is
+times the tail bound at $t=1$ and more at smaller $t$. The $128$-fold gap between $c_*$ and the pair sum of the crystal is
 therefore a genuine crystalline difficulty and not a defect of the tail bound.
 \end{remark}
 
@@ -97,27 +103,40 @@ configurations that make the tail bound sharp are far from extremal for the ener
 
 \subsection{The scale-space diagonal term}
 
-Write $D_r=\int(n_r-1)^2$. With $A_r=\int\alpha_r^2$ and
-$C_r(d)=(\alpha_r*\alpha_r)(d)$ one has the exact identity
+Write $D_r=\int_\Lambda(n_r-1)^2$. With
+$A_r=\int_{\R^3}\alpha_r^2$ and
+$C_r(d)=\int_{\R^3}\alpha_r(|z|)\,\alpha_r(|z-d|)\,dz$, expanding $(n_r-1)^2$ and
+tiling $\R^3$ by the translates of $\Lambda$ gives the identity
 \begin{equation}
-D_r=N\big(A_r-V_1\big)+2\sum_{i<j}C_r(2h_{ij}),
+D_r=N\big(A_r-V_1\big)
++N\!\!\sum_{\nu\in\mathcal L\setminus\{0\}}\!\!C_r(|\nu|)
++2\sum_{i<j}\sum_{\nu\in\mathcal L}C_r(2h_{ij,\nu}),
 \qquad
-\int\alpha_r=V_1 .
+\int_{\R^3}\alpha_r=V_1 .
 \label{eq:diag}
 \end{equation}
-The diagonal term $A_r-V_1$ is negative, and must be compensated by the pairs. Using
+where $h_{ij,\nu}=|x_i-x_j-\nu|/2$. The second term is nonzero only when some period of
+the box is shorter than $2(1+r)$. Since $C_r\ge0$, dropping it and keeping only the
+nearest image of each pair gives
+$D_r\ge N\big(A_r-V_1\big)+2\sum_{i<j}C_r(2h_{ij})$. The diagonal term $A_r-V_1$ is
+negative, and must be compensated by the pairs or by the images of the same electron. Using
 $C_r(2t)\ge0$ decreasing in $t$ and the tail bound,
 \begin{equation}
 \frac{D_r}{N}\ \ge\ \Phi(r):=
 \big(A_r-V_1\big)+6\theta\int_{\theta^{1/3}}^{1+r}C_r(2t)\,t^{-4}\,dt .
 \label{eq:Phi}
 \end{equation}
+The tail bound enters \eqref{eq:Phi} on the whole interval $[\theta^{1/3},1+r]$, so by
+Proposition~\ref{prop:tail} the inequality is available for
+$r\le(2\theta)^{1/3}-1=0.13985\ldots$; for larger $r$ the same computation with the integral
+truncated at $(2\theta)^{1/3}$ gives a weaker bound, and the values of $\Phi$ quoted below at
+such $r$ are evaluations of the function only.
 
 \begin{remark}[numerical evaluation]
 \label{prop:diag}
-Numerically, the function $\Phi$ is positive only for $r<r_0=3.2729\times10^{-3}$, and
+Numerically, the function $\Phi$ is positive only for $r<r_0=3.2851\times10^{-3}$, and
 \begin{equation}
-\frac{1}{2\pi}\int_0^{r_0} r\,\Phi(r)\,dr=2.89\times10^{-9}
+\frac{1}{2\pi}\int_0^{r_0} r\,\Phi(r)\,dr=3.04\times10^{-9}
 =3\times10^{-4}\,c_* .
 \label{eq:diagbound}
 \end{equation}
@@ -125,16 +144,39 @@ Adding the constraint $D_r\ge0$ to the linear program does not change its optimu
 \end{remark}
 
 \begin{proof}
-The first statement is a direct evaluation of \eqref{eq:Phi}; the values of $\Phi$ at
+The first statement is a direct evaluation of \eqref{eq:Phi}. For small $r$ the function
+$\Phi$ has the expansion
+\begin{equation}
+\Phi(r)=\Phi(0)-\frac{36\pi}{35}\,r+\frac{6\pi\theta}{5}I_2\,r^2+\frac{8\pi}{63}\,r^3
++O(r^4),
+\label{eq:Phiexp}
+\end{equation}
+where
+\[
+\begin{gathered}
+\Phi(0)=6\theta\int_{\theta^{1/3}}^1 V_{\rm lens}(1,1,2t)\,t^{-4}\,dt=0.0106122848\ldots,\\
+I_2=\int_{\theta^{1/3}}^1\Big(2t-\frac1t\Big)t^{-4}\,dt=0.0985911181\ldots .
+\end{gathered}
+\]
+The linear and cubic coefficients come from the diagonal term, which is exact:
+$A_r-V_1=-\pi\E|Z|+\frac{\pi}{12}\E|Z|^3$ for the difference $Z$ of two uniform points
+in $B_r$ (valid for $r\le1$, where $|Z|\le2$), with $\E|Z|=\frac{36}{35}r$ and
+$\E|Z|^3=\frac{32}{21}r^3$. The pair term
+contributes the quadratic coefficient and no cubic term. Direct quadrature of
+\eqref{eq:Phi} agrees with \eqref{eq:Phiexp} to $4\times10^{-11}$ at
+$r=3\times10^{-3}$; the values of $\Phi$ at
 $r=10^{-4},10^{-3},3\times10^{-3},10^{-2},0.1,0.3,1,R_{\max}$ are
-$+1.025\times10^{-2}$, $+7.343\times10^{-3}$, $+8.81\times10^{-4}$,
-$-2.172\times10^{-2}$, $-3.095\times10^{-1}$, $-9.267\times10^{-1}$, $-2.673$,
-$-3.080$. For the second statement, the constraint $D_r\ge0$ is equivalent to
+$+1.0289\times10^{-2}$, $+7.3812\times10^{-3}$, $+9.2072\times10^{-4}$,
+$-2.1673\times10^{-2}$, $-3.0942\times10^{-1}$, $-9.2648\times10^{-1}$, $-2.6715$,
+$-3.0785$, and the sign changes between $r=3.28\times10^{-3}$ and
+$r=3.29\times10^{-3}$. For the second statement, the constraint $D_r\ge0$ is implied by
 $\int C_r(2t)\,dP(t)\ge N(V_1-A_r)/2$. It can be satisfied at no cost in the objective by
 pairs with $h\ge1$, which contribute $0$ to $\int F\,dP$ but have $C_r(2)>0$: the
 required number of such pairs per particle is
 $(V_1-A_r)/(2C_r(2))=54.8,20.7,12.6,10.0,9.77$ at
-$r=0.1,0.3,0.6,1,R_{\max}$, while the available number is $(N-1)/2-P(1)/N\sim N/2$.
+$r=0.1,0.3,0.6,1,R_{\max}$, while the linear program can place up to
+$(N-1)/2-P(1)/N\sim N/2$ such pairs per particle (with $P(1)/N=1-\theta$, the value of
+the tail bound at $t=1$).
 \end{proof}
 
 \subsection{The Voronoi-cell volume bridge}
@@ -184,7 +226,7 @@ statement follows because $\Phi(\beta)\ge0$ with equality for $\beta\le1$.
 \label{rem:shape}
 The bcc Voronoi cell is a truncated octahedron of volume exactly $V_1$, so $\beta=1$ and
 the volume bound gives $\Phi(1)=0$. But its vertices are at distance
-$a\sqrt5/4=1.1359$ from the centre, and the true gap-side integral is
+$a\sqrt5/4=1.1354$ from the centre, and the true gap-side integral is
 $\frac{1}{4\pi}\int_{S^2}\Phi(\rho)\,d\omega=5.02\times10^{-5}>0$. The same phenomenon
 occurs for the multiplicity of nearest neighbours, which the cell volume does not see.
 \end{remark}
