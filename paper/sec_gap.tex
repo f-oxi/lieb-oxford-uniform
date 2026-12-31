@@ -27,8 +27,9 @@ M_G=\int_G\big(\dist(y,X)-1\big)^2\,dy
 =2\int_0^\infty r\,|G_r|\,dr .
 \label{eq:MG}
 \end{equation}
-The coefficient of the gap term is $1/(4\pi)$, not $1/(2\pi)$: the stronger inequality
-$D_r\ge 2|G_r|$ is available only at $r=0$.
+The coefficient of the gap term is $1/(4\pi)$; it would be $1/(2\pi)$ if $D_r\ge2|G_r|$ held
+for $r>0$, which is the fourth open problem of Section~\ref{sec:open}. The next proposition
+records what can be proved.
 
 \begin{proposition}
 \label{prop:r0}
@@ -92,7 +93,8 @@ $33\%$ and $40\%$.
 
 \begin{proposition}
 \label{prop:bathtub}
-Let the gap volume per particle be $a=|G|/N$. Then
+Let $X$ be a configuration at density $1$ in a periodic box whose shortest nonzero period
+is at least $2$, and let the gap volume per particle be $a=|G|/N$. Then
 \begin{equation}
 M_G\ \ge\ N\,\Phi(a),
 \qquad
@@ -130,7 +132,7 @@ $\dist(y,X)=|y-x_i|>1$; hence $G=\bigsqcup_i\big(V_i\setminus B_1(x_i)\big)$ and
 M_G=\sum_i\int_{V_i\setminus B_1(x_i)}\big(|y-x_i|-1\big)^2\,dy .
 \]
 For one cell, let $\rho(u)$ be its radial function and
-$\Phi_1(\rho)=\int_1^{\max(\rho,1)}(\rho'-1)^2\rho'^2\,d\rho'$, which vanishes for $\rho\le1$ (a direction with $\rho(u)<1$ contributes nothing to $V_i\setminus B_1(x_i)$). Then
+$\Phi_1(\rho)=\int_1^{\max(\rho,1)}(\rho'-1)^2\rho'^2\,d\rho'$, the function $\Phi_1$ of Proposition~\ref{prop:voronoi}, which vanishes for $\rho\le1$ (a direction with $\rho(u)<1$ contributes nothing to $V_i\setminus B_1(x_i)$). Then
 \[
 \int_{V_i\setminus B_1(x_i)}\big(|y-x_i|-1\big)^2\,dy
 =\int_{S^2}\Phi_1\big(\rho(u)\big)\,d\omega,
@@ -166,7 +168,9 @@ $G\cap V_i=V_i\setminus B_1(x_i)$,
 \]
 Summing over $i$ and using $\sum_i|V_i|=|\Lambda|=NV_1$ gives
 $|G|\ge\sum_i\operatorname{cap}(h_i)$. The points with $h_i\ge t$ are pairwise at
-distance at least $2t$, so the Hales counting argument of
+distance at least $2t$, and the balls of radius $t$ around their periodic images are
+disjoint because the shortest nonzero period is at least $2\ge2t$; hence the Hales
+counting argument of
 Proposition~\ref{prop:tail} gives $\#\{i:h_i\ge t\}\le\theta Nt^{-3}$. Since
 $\operatorname{cap}(h)/V_1$ is decreasing in $h$, this constraint makes the empirical
 distribution of the $h_i$ stochastically smaller than the distribution with tail

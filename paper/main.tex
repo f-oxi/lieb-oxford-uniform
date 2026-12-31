@@ -49,22 +49,30 @@ Tur\'an--Hales tail bound for the pair distribution and an evaluation scheme for
 which every step is a rigorous inequality (Jensen's inequality in the scale and radial
 variables, closed-form radial integrals, and a lower Riemann sum in $h$), we obtain
 $E_{\rm Coul}\ge c_*N$ with $c_*=1.0304\times10^{-5}$ at $r_s=1$ in double precision. An independent interval-arithmetic evaluation at reduced resolution, machine-checked in Lean~4, gives the fully rigorous $c_*\ge 9.00698010285\times10^{-6}$. Consequently, for every state of the uniform
-electron gas,
+electron gas at $r_s=1$ in a periodic box whose shortest nonzero period is at least $2r_s$ (in
+particular, in the growing cubic-box limit),
 \[
 D[\rho_0]-V_{ee}\le \Big(C_0-\frac{c_*}{c}\Big)I[\rho_0],
 \]
-so that the certified bound is
+with $c_*$ the certified constant, so that
 $C_{\rm LO}^{\rm unif}\le 1.45077823943537$. The full-resolution double-precision
 evaluation gives the estimate $C_{\rm LO}^{\rm unif}\approx1.4507761486877$, which is not
 certified, because the rounding error of the full-resolution computation is not enclosed.
 The certified decrement below the ion-sphere value is
 $\delta_R\ge1.45191794557\times10^{-5}$ (full-resolution estimate
 $\delta_R=1.6610\times10^{-5}$), which is much larger than the decrement
-proved by P\'alsson and larger than the value announced for the full constant in \cite{Kolli2026}, although our proof is restricted to the uniform-density case. We also
+proved by P\'alsson and larger than the decrement announced for the full constant by Kolli [Hexagon 2612.05146v1], although our proof is restricted to the uniform-density case; three reports
+of November and December 2026 announce decrements of about $2.6$ to $2.7\times10^{-3}$ for the
+unit-density jellium energy \cite{GSI2026,Eriksson2026,Xu2026}, which we have not audited and
+which, if correct, are about $180$ to $190$ times larger than the one certified here. If they are correct, the decrement certified here is superseded, and the contribution of this paper is the method developed here, namely the covering-function representation, the scale-space identity and the two-point bound with its certified evaluation, rather than the numerical value. We also
 prove three negative results that close off directions: the Tur\'an tail bound is the
-infimum at every scale, so no pointwise improvement of the pair-count bound is possible;
-the scale-space diagonal-term route yields at most $3.04\times10^{-9}$; and a volume-only
-bound on the gap side is capped by the bathtub principle at $+0.67\,c_*$. Finally, we prove a
+infimum at every scale $t$ among configurations whose shortest nonzero period is at least
+the packing diameter $2t$, so no pointwise improvement of the pair-count bound is possible
+within that class;
+the scale-space diagonal-term route yields at most $3.04\times10^{-9}$; and the volume
+route is capped, since the Voronoi-cell volume bridge gives no unconditional improvement
+and a volume-only bound on the gap side is capped by the bathtub principle at
+$+0.67\,c_*$. These negative results delimit the pair-count, diagonal-term and volume estimates used here and do not exclude other routes. Finally, we prove a
 one-way reduction theorem: a lower bound of about $0.72$ on the directional covering
 constant of maximal separated sets, together with a control of the separation defect,
 would supply the remaining crystalline factor ($128$), with an explicit conversion table;
@@ -204,6 +212,62 @@ statement was accepted by the Lean~4 kernel on 24 December 2026, while the compa
 the formal statement with the problem is still waiting for reviewers,
 \url{https://lefttosolve.com/p/lieb-oxford-constant-equals-uniform-electron-gas};
 \url{https://github.com/lefttosolve2/open-math-agents/pull/356239}.
+
+\bibitem{LLS2019}
+M.~Lewin, E.~H. Lieb, and R.~Seiringer,
+\emph{Floating Wigner crystal with no boundary charge fluctuations},
+Phys. Rev. B \textbf{100}, 035127 (2019); arXiv:1905.09138.
+
+\bibitem{GSI2026}
+\emph{Lower bounds for jellium, and the limit of smearing bounds},
+GSI report (16 November 2026), Result 2,
+\url{https://generalised.si/research/jellium-lower-bounds}.
+
+\bibitem{Eriksson2026}
+L.~Eriksson,
+\emph{Breaking the Lieb--Narnhofer and Sari--Merlini Jellium Lower Bounds via
+Laguerre-Gamma Spectral Duality and Two-Point Crystallization Barriers}
+(10 December 2026), Theorem 1.3,
+\url{https://airr.science/papers/ARR-2026-1W1EH1548P90182D/versions/v1/}.
+
+\bibitem{Xu2026}
+Z.~Xu,
+\emph{A certified lower bound for three-dimensional Coulomb Jellium: Geometric prices and a
+strict gap to pure radial screening},
+Hexagon 2612.07759v1 (25 December 2026), \url{https://hexagonmath.org/2612.07759v1};
+DOI 10.5281/zenodo.25382890.
+
+\bibitem{CohnElkies2003}
+H.~Cohn and N.~Elkies,
+\emph{New upper bounds on sphere packings I},
+Ann. of Math. \textbf{157}, 689 (2003); arXiv:math/0110009.
+
+\bibitem{CotarPetrache2019}
+C.~Cotar and M.~Petrache,
+\emph{Equality of the Jellium and Uniform Electron Gas next-order asymptotic terms for
+Coulomb and Riesz potentials},
+arXiv:1707.07664v5 (2019).
+
+\bibitem{Csirik2026}
+M.~A. Csirik,
+\emph{Equality of the Jellium and the Uniform Electron Gas Energies},
+arXiv:2610.20910 (2026).
+
+\bibitem{Kolli2026b}
+M.~Kolli,
+\emph{Sharp Dirichlet energy bounds for two-point oscillations of Lipschitz functions on
+nested balls --- Lean~4 formalization},
+Hexagon 2612.05614v1 (2026), \url{https://hexagonmath.org/2612.05614v1}.
+
+\bibitem{MusinTarasov2012}
+O.~R. Musin and A.~S. Tarasov,
+\emph{The strong thirteen spheres problem},
+Discrete Comput. Geom. \textbf{48}, 128 (2012); arXiv:1002.1439.
+
+\bibitem{MusinTarasov2015}
+O.~R. Musin and A.~S. Tarasov,
+\emph{The Tammes problem for $N=14$},
+Exp. Math. \textbf{24}, 460 (2015); arXiv:1410.2536.
 
 \end{thebibliography}
 

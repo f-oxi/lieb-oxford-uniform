@@ -28,7 +28,7 @@ prepared by the author; it is **not** a verification of the arguments of the pap
   `halpha`;
 - `turan_alpha_max_ge_half_R` and `turan_tail_bound_R` assume
   `t <= 1`, the range in which Proposition 5.1 is stated; the paper also uses the
-  same argument for `t <= (2 theta)^(1/3) = 1.1397...`, which is not covered here;
+  same argument for `t <= (2 theta)^(1/3) = 1.139850441903199`, which is not covered here;
 - the Jensen step of Theorem J is an integral over a continuous scale variable, while
   `fR_jensen` is a finite sum;
 - the layer cake of the corollary LP step is used in its Stieltjes form, while

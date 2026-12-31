@@ -4,7 +4,7 @@
 （Lyuguang Zhu）
 的配套代码与数据。
 
-预印本：`hexagon:2612.10023v3`。论文以公开的版本为准。
+预印本：`hexagon:2612.10023v4`。论文以公开的版本为准。
 
 ## 目录
 
@@ -13,11 +13,11 @@
     LOcert.lean       Remark 5.5 的 Lean 4 有理数证书（16 条定理，by decide，无公理）
     CERT_README.md    证书覆盖/不覆盖的范围、验证结果、复现方法
     RUN_FORMALIZATION.md  在别的机器上跑通两份 Lean 机检的步骤
-    formal/           解析链条方向逻辑的 Lean 4 形式化（LOanalytic.lean，86 条定理，其中 41 条列入 #print axioms 检查，Rat；论文正文未引用）
+    formal/           解析链条方向逻辑的 Lean 4 形式化（LOanalytic.lean，86 条定理，其中 41 条列入 #print axioms 检查，Rat；论文 §11 引用）
     mathlib_port/     三条方向陈述的 Mathlib 重述（Port.lean，实数，Lean 4.36.0 + Mathlib 4.36.0；论文 Reproducibility 一节引用）
     cert_dump.json    区间认证的精确二进有理数数据（含 780 个逐项下界）
     Fgrid.npz         F_cert 在 [0.01,1] 上的 121 点网格
-    results/          论文表格与常数背后的原始输出（12 个 .out）
+    results/          论文表格与常数背后的原始输出（13 个 .out）
     requirements.txt  LICENSE  .gitignore
 
 脚本一览（与论文 Reproducibility 一节一致）：
@@ -30,7 +30,7 @@
 | `ln_overlap5_cellcheck.py` | 逐格紧性检查 |
 | `reduce_cryst.py` | 化简定理与换算表 |
 | `reduce_cryst2.py` | bcc 检验 |
-| `turan_sharp.py` | ε-dimer 族 |
+| `turan_sharp.py` | dimer 族 |
 | `diag_tail.py` | 对角尾项的注记 |
 | `gap_side2.py` | gap-side 表与相应命题 |
 | `voronoi_bridge.py` | Voronoi 桥接命题 |
@@ -64,6 +64,21 @@
 
 `formal/LOanalytic.lean` 覆盖什么、不覆盖什么，见 `formal/README.md`；验证记录见 `formal/verify_analytic.out`。
 
+## results/ 里的输出（13 个 .out）
+
+- `results/v5.out` 是 `ln_overlap5.py` 较早的一次运行（e=0.003、nh=400，总耗时 1588 s）。论文 §5 装填常数表的
+  Blichfeldt 行（2.248640e-07）与 Lemma S12 行（2.841497e-08），以及 §5.3 与 §10 引用的中点估计
+  1.0395e-05（e=0.003）与 1.041e-05（e=0.0015）出自它。它汇总段的 c_* = 1.0277e-05 是该次运行的低分辨率值；论文正文的最终值
+  1.0304e-05 来自 `results/v5_final.out`（nh=800）。
+- `results/gap_capacity.out` 给出论文 §8 表格用的精确间隙体积（sc 0.158416、fcc 0.079142、bcc 0.083702）。
+  生成它的脚本不在本仓库里：论文 §11 只列了 15 个脚本，仓库根目录的脚本与该列表逐一对应。
+- 仍然没有对应输出的数：论文 §5.3 的约化分辨率对照（8.8454e-6、9.9854e-6 与 12.9%、13.4%、2.7%、1.8%）。
+- 措辞：脚本里把全分辨率双精度值 c_* = 1.0304e-5 标为「双精度值（未认证）」，认证下界
+  9.00698010285e-6 由 `rigorous_cert.py`（区间算术）与 `LOcert.lean` 给出。`results/turan_sharp.out`、
+  `results/v5_final.out`、`results/v5.out` 是改措辞之前生成的（论文 §11 引用了前两份的耗时，不能重跑），
+  其中仍写着「严格界」，数值没有变。
+
+
 ## 环境
 
 - Python 3.11.2，numpy 2.4.6，scipy 1.17.1
@@ -82,7 +97,7 @@
 ## English summary
 
 Companion code and data for "A certified decrement below the ion-sphere value for the uniform
-electron gas" (Lyuguang Zhu). Preprint: `hexagon:2612.10023v3`.
+electron gas" (Lyuguang Zhu). Preprint: `hexagon:2612.10023v4`.
 
 - `paper/` holds the LaTeX sources. The 15 Python scripts at the repository root are exactly
   those listed in the Reproducibility section of the paper; `results/` holds the raw outputs
@@ -95,8 +110,8 @@ electron gas" (Lyuguang Zhu). Preprint: `hexagon:2612.10023v3`.
 - `formal/LOanalytic.lean` machine-checks the direction logic of Theorem F, of (5.49), of
   the multi-point discrete Jensen step, of the corollary LP step and of the Turán tail
   arithmetic over `Rat` (86 theorems, 41 of them in the `#print axioms` check, no Mathlib). It does not
-  formalize the analytic chain; see `formal/README.md` for the exact scope. The paper text
-  does not cite this file.
+  formalize the analytic chain; see `formal/README.md` for the exact scope. The paper cites
+  this file in the Reproducibility section.
 - `mathlib_port/Port.lean` re-proves over the reals, with Mathlib, three directional
   statements used in the paper (convexity of f and the finite-sum Jensen step, the Turán tail
   arithmetic, the discrete layer-cake direction). It is a new proof of those statements, not a

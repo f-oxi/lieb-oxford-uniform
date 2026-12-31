@@ -5,11 +5,14 @@
 
 Let $C_{\rm LO}^{\rm unif}$ be the smallest constant for which
 \eqref{eq:LO} holds for all states whose one-body density is the uniform density
-$\rho_0=1/V_1$, in a periodic box of volume $NV_1$ and in the limit $N\to\infty$.
+$\rho_0=1/V_1$, in a periodic box of volume $NV_1$ whose shortest nonzero period tends to
+infinity with $N$ (in particular, in a cube of side $(NV_1)^{1/3}$) and in the limit
+$N\to\infty$.
 
 \begin{theorem}
 \label{thm:main}
-For every state of the uniform electron gas at density $\rho_0$,
+For every state of the uniform electron gas at density $\rho_0$ in a periodic box whose
+shortest nonzero period is at least $2$,
 \begin{equation}
 D[\rho_0]-V_{ee}\ \le\ \big(C_0-\delta_R\big)\,I[\rho_0],
 \qquad
@@ -31,10 +34,11 @@ of the full-resolution computation is not enclosed (Remark~\ref{rem:arith}).
 \end{theorem}
 
 \begin{proof}
-Let $X$ be any configuration. By Theorem~\ref{thm:F},
+Let $X$ be any configuration in such a box. By Theorem~\ref{thm:F},
 $R(X)\ge E_{\rm Coul}(\rho_0(n-1))$; by Corollary~\ref{cor:LP} and Theorem~\ref{thm:J},
-$E_{\rm Coul}(\rho_0(n-1))\ge c_*N$. Hence $R(X)\ge c_*N$ for every configuration, and
-therefore $\langle R\rangle\ge c_*N$. Using \eqref{eq:avguniform2} and
+$E_{\rm Coul}(\rho_0(n-1))\ge c_*N$. Hence $R(X)\ge c_*N$ for every configuration. A state
+is a position law with marginal $\rho_0$ and finite $V_{ee}$, so averaging over it gives
+$\langle R\rangle\ge c_*N$. Using \eqref{eq:avguniform2} and
 $I[\rho_0]=cN$,
 \[
 D[\rho_0]-V_{ee}
@@ -47,14 +51,15 @@ D[\rho_0]-V_{ee}
 \begin{remark}[comparison]
 \label{rem:compare}
 The full-resolution estimate $\delta_R=1.6610\times10^{-5}$ is $3.4\times10^{17}$ times
-the decrement $\delta>4.83597\times10^{-23}$ of \eqref{eq:Palsson}, and the certified
-value $1.4519\times10^{-5}$ is $3.0\times10^{17}$ times it. In the normalization
-$C_{\rm LO}\le (9/10-\varepsilon)(4\pi/3)^{1/3}$, our value is
-$\varepsilon=c_*=1.0304\times10^{-5}$ (certified: $\varepsilon\ge9.00698\times10^{-6}$),
-whereas the best value announced for the full
-constant is $\varepsilon=6.095\times10^{-7}$ \cite{Kolli2026}, obtained from the
-$\varepsilon=6\times10^{-7}$ of \cite{YongLi2026}. Thus our decrement is $17$ times larger
-(certified: $15$ times larger), although it is proved for the uniform-density case.
+the lower bound $4.83597\times10^{-23}$ on the decrement $\delta$ of \eqref{eq:Palsson},
+and the certified value $1.4519\times10^{-5}$ is $3.0\times10^{17}$ times that bound. In the normalization
+$C_{\rm LO}\le (9/10-\varepsilon)(4\pi/3)^{1/3}$ used in the introduction, our decrement is
+$17$ times larger than the best value announced for the full constant (certified: $15$ times
+larger), although it is proved for the uniform-density case. The three reports
+\cite{GSI2026,Eriksson2026,Xu2026} discussed in the introduction announce decrements of
+$2.6140\times10^{-3}$, $2.6643\times10^{-3}$ and $2.7388\times10^{-3}$ below $C_0$ for the
+unit-density jellium energy, about $180$ to $190$ times the certified value of
+Theorem~\ref{thm:main}; we have not audited any of the three proofs.
 \end{remark}
 
 \subsection{Extension to general densities}
@@ -73,14 +78,15 @@ particular hold there.
 
 For a varying density the screening potentials are
 \begin{equation}
-w_x(y)=\frac{F\big(Q(y,|x-y|)\big)}{|x-y|},
+w_x(y)=\frac{F_{\rm P}\big(Q(y,|x-y|)\big)}{|x-y|},
 \qquad
 Q(y,t)=\int_{B(y,t)}\rho ,
 \qquad
-F(s)=\int_0^{\min(s,1)}\frac{u^{-2/3}-1}{2}\,du ,
+F_{\rm P}(s)=\int_0^{\min(s,1)}\frac{u^{-2/3}-1}{2}\,du ,
 \label{eq:wgeneral}
 \end{equation}
-and the background is $b=\int_0^1 f_0(u)S_u\,du$ with
+where $F_{\rm P}$ is the screening profile of \cite{Palsson2026}, not the two-point function
+$F$ of Theorem~\ref{thm:pair}, and the background is $b=\int_0^1 f_0(u)S_u\,du$ with
 $f_0(u)=(u^{-2/3}-1)/2$ and
 $S_u(y)=\bar\rho(y,r_u(y))(1-|\nabla r_u(y)|^2)$, where $r_u(y)$ is the radius about $y$
 enclosing the mean charge $u$. The screening charge density of an electron at $x$ is
@@ -129,10 +135,9 @@ We therefore state Theorem~\ref{thm:main} as the result we can prove.
 If the uniform electron gas were the worst case of \eqref{eq:LO}, that is if
 $C_{\rm LO}=C_{\rm LO}^{\rm unif}$, then Theorem~\ref{thm:main} would bound $C_{\rm LO}$
 itself. This is an open conjecture and we may not assume it: a refutation of a formal
-version of it was accepted by the Lean~4 kernel on 24 December 2026 \cite{LTS2026}. The
-comparison of that formal statement with the problem is still waiting for reviewers, and a
-note on the problem page reports that the formal target may be misstated, so the
-refutation should not yet be read as a disproof of the conjecture. We therefore state the
+version of it has been accepted by the Lean~4 kernel \cite{LTS2026}, but the formal
+statement is still being compared with the problem and may be misstated, so the refutation
+should not yet be read as a disproof of the conjecture. We therefore state the
 extension to general densities as Conjecture~\ref{conj:ext}, with explicit hypotheses,
 rather than deducing it from a worst-case principle.
 \end{remark}

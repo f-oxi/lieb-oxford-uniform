@@ -15,7 +15,7 @@ TH_H = np.pi/np.sqrt(18)
 T0 = time.time()
 print("="*78)
 print("最终最细配置: Hales θ=π/√18, e=0.003, nbins=100, M=32, Mb=16, npt=800")
-print("   %-6s %14s %14s %19s" % ("nh", "c_* 严格", "delta_R", "C_LO <="))
+print("   %-6s %14s %14s %19s" % ("nh", "c_* 双精度", "delta_R", "C_LO <="))
 best = None
 with Pool(2) as pool:
     t, FC = L.FC_grid(TH_H, 800, 100, 0.003, pool, 32, 16)
@@ -32,6 +32,6 @@ with Pool(2) as pool:
 print()
 print("   最好: c_* = %.6e (nh=%d)  =>  delta_R = %.6e,  C_LO <= %.13f"
       % (best[0], best[1], best[0]/c0, C0 - best[0]/c0))
-print("   与 ln_overlap3 严格界 8.2531e-06 之比 = %.4f" % (best[0]/8.2531e-6))
+print("   与 ln_overlap3 端点下界 8.2531e-06（仅数值核实, 未认证）之比 = %.4f" % (best[0]/8.2531e-6))
 print("   与 ln_overlap3 估计   1.0395e-05 之比 = %.4f" % (best[0]/1.0395e-5))
 print("   总耗时 %.0f s" % (time.time() - T0))

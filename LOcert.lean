@@ -362,7 +362,7 @@ theorem deltaR_from_cstar : 145191794557 * cHi <= cstarLo * 10000000000000000 :=
 theorem deltaR_claim : 145191794557 * S <= dRLo * 10000000000000000 := by decide
 
 /-- C0 - delta_R <= C0Hi - 1.45191794557e-05 <= 1.45077823943537. -/
-theorem bound_from_claims : C0Hi * 10000000000000000 <= S * 14652974188910700 := by decide
+theorem bound_from_claims : C0Hi * 10000000000000000 <= S * 14507927586148257 := by decide
 
 /-- The interval value C0 - delta_R <= 1.45077823943537 = 145077823943537 / 10^14. -/
 theorem bound_claim : boundHi * 100000000000000 <= 145077823943537 * S := by decide

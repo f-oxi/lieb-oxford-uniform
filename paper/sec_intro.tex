@@ -13,9 +13,10 @@ where $V_{ee}$ is the mean Coulomb repulsion of the electrons and $D[\rho]$ the 
 energy. The optimal constant $C_{\rm LO}$ is the smallest constant for which \eqref{eq:LO}
 holds for all $N$ and all states. It is known that $C_{\rm LO}\ge 1.44423$, the value of
 the bcc Wigner crystal, and it is conjectured that equality holds. Upper bounds for general
-densities have decreased from $1.68$ \cite{LO1981} to $1.6358$ \cite{ChanHandy1999},
-$1.5765$ \cite{LLS2022}, $1.5342$ \cite{YeLi2026}, and $1.5314481338$ in a 2026
-certificate whose verdicts are reported as pending independent review \cite{Cert2026}.
+densities have decreased in steps that include $8.52$ \cite{Lieb1979}, $1.68$ \cite{LO1981}, $1.6358$
+\cite{ChanHandy1999}, $1.5765$ \cite{LLS2022}, $1.5342$ \cite{YeLi2026} and
+$1.5314481338$ in a 2026 certificate whose verdicts are reported as pending independent
+review \cite{Cert2026}.
 
 P\'alsson \cite{Palsson2026} recently proved that $C_{\rm LO}$ lies at or below the
 ion-sphere value
@@ -45,7 +46,9 @@ energy, and $R(X)\ge 0$ is the remaining field energy. Averaging \eqref{eq:split
 D[\rho]-V_{ee}=U[\rho]-\langle L\rangle-\langle R\rangle ,
 \label{eq:avg}
 \end{equation}
-and at uniform density $U[\rho]=C_0 I[\rho]$. P\'alsson keeps part of $\langle L\rangle$,
+where $\langle\cdot\rangle$ is the average over the state and
+$U[\rho]=-\langle\sum_iE_1(x_i)\rangle$ is the mean ion-sphere energy; at uniform density
+$U[\rho]=C_0 I[\rho]$. P\'alsson keeps part of $\langle L\rangle$,
 bounded by a Blichfeldt packing argument \cite{Blichfeldt1929}, and drops
 $\langle R\rangle$. In the Outlook of \cite{Palsson2026} he notes that for the bcc crystal
 the overlap energy is only $16\%$ of the excess over the ion-sphere energy, that a bound
@@ -95,7 +98,8 @@ E_{\rm Coul}\big(\rho_0(n-1)\big)\ \ge\ \sum_{i<j}F(h_{ij}),
 \end{equation}
 where $F$ is decreasing, $F(1)=0$, and $F$ is given by a two-dimensional integral with an
 explicit closed-form radial primitive. Third, the Tur\'an--Hales tail bound
-(Proposition~\ref{prop:tail}): the number $P(t)$ of pairs with $h_{ij}<t$ satisfies
+(Proposition~\ref{prop:tail}): if $2t$ does not exceed the shortest nonzero period of the
+box, the number $P(t)$ of pairs with $h_{ij}<t$ satisfies
 \begin{equation}
 P(t)\ \ge\ N\big(1-\theta t^{-3}\big),
 \qquad \theta^{1/3}\le t\le 1,
@@ -117,7 +121,7 @@ c_*=1.030398\times10^{-5},
 \end{equation}
 
 Our main result (Theorem~\ref{thm:main}) is that for every state of the uniform electron
-gas,
+gas in a periodic box whose shortest nonzero period is at least $2$,
 \begin{equation}
 D[\rho_0]-V_{ee}\ \le\ \Big(C_0-\delta_R\Big)I[\rho_0].
 \label{eq:main}
@@ -131,14 +135,59 @@ The decrement $\delta_R$ is far larger than the decrement of \eqref{eq:Palsson}.
 In the normalization $C_{\rm LO}\le (9/10-\varepsilon)(4\pi/3)^{1/3}$ used in
 \cite{YongLi2026,Kolli2026}, our value is $\varepsilon=c_*=1.0304\times10^{-5}$ (certified: $\varepsilon\ge9.00698\times10^{-6}$).
 
-Two recent preprints also improve on \cite{Palsson2026}: Yong Li \cite{YongLi2026} proves
+\subsection{Comparison with other work}
+
+Recent preprints also improve on \cite{Palsson2026}: Yong Li \cite{YongLi2026} proves
 $C_{\rm LO}\le (9/10-6\times10^{-7})(4\pi/3)^{1/3}$ within P\'alsson's charge-level
 screening framework, and Kolli \cite{Kolli2026} gives a Lean~4 formalization with
 $\varepsilon=6.095\times10^{-7}$, that is, $C_{\rm LO}\le 1.450791776106$; see also
-\cite{Petkov2026} for a weaker screening bound, $\varepsilon=3.4\times10^{-9}$. Our
+\cite{Petkov2026} for a weaker screening bound, $\varepsilon=3.4\times10^{-9}$, obtained
+under the local screening inequalities of \cite{Palsson2026}, and
+Kolli \cite{Kolli2026b}, who bounds the Dirichlet energy of two-point oscillations of
+Lipschitz functions on nested balls and obtains $C_{\rm LO}<1.450792758613765506$ for all
+fixed particle numbers. Our
 decrement is larger than the best of these, although it is proved only for the uniform-density case, and the method is different: it
 does not use the charge-level estimates of \cite{Palsson2026}, but the covering-function
 representation \eqref{eq:thmF} of the remaining field energy.
+
+Three reports of November and December 2026 announce much stronger lower bounds for the same
+quantity. For jellium at density $1$ with the kernel $1/|x|$, the normalization of the three
+reports, the mean-zero periodic formulation has no background terms, so the energy is the
+indirect Coulomb energy $V_{ee}-D[\rho]$; at density $1$ one has $I[\rho]=N$, so the
+thermodynamic-limit energy per particle is $e_{\rm Jel}=-C_{\rm LO}^{\rm unif}$ in the
+normalization of \eqref{eq:LO}. By Theorem~1 of \cite{LLS2019} the three standard
+definitions of the jellium ground-state energy coincide, so this identification does not
+depend on the boundary conditions; the same equality was proved independently by
+\cite{CotarPetrache2019}, and the quantum jellium and uniform-electron-gas energies are shown
+to coincide in \cite{Csirik2026}. The report \cite{GSI2026} states, with a
+computer-assisted certificate, $e_{\rm Jel}\ge-1.448178733$ (Result 2),
+\cite{Eriksson2026} announces $e_{\rm Jel}\ge-1.448128411828$ (Theorem 1.3), and
+\cite{Xu2026} proves $e_{\rm Jel}\ge-1.448053927420$. In the
+normalization of \eqref{eq:LO} these are $C_{\rm LO}^{\rm unif}\le1.448178733$,
+$C_{\rm LO}^{\rm unif}\le1.448128411828$ and $C_{\rm LO}^{\rm unif}\le1.448053927420$, that
+is, decrements of $2.6140\times10^{-3}$, $2.6643\times10^{-3}$ and $2.7388\times10^{-3}$
+below the ion-sphere value $C_0$, about $180$ to $190$ times the decrement
+certified in this paper. We have not audited any of the three proofs and take no position on
+their validity; we record that, if they are correct, they supersede the decrement proved here.
+
+Accordingly, the contribution of this paper is the method rather than the numerical value: the
+covering-function representation \eqref{eq:thmF} of the remaining field energy, the scale-space
+identity, the two-point bound with its certified evaluation, three negative results and the
+one-way reduction theorem of Section~\ref{sec:reduce}. The negative results delimit the three
+estimates they name, the pair-count bound \eqref{eq:tail}, the diagonal-term estimate and the
+volume bound, and do not exclude other routes; in particular they do not exclude routes that
+use the same representation \eqref{eq:thmF} with different estimates (Section~\ref{sec:open}).
+As described in the first two reports, neither of them uses the route of this paper:
+\cite{GSI2026} certifies a smearing measure, and \cite{Eriksson2026} optimizes a two-point
+linear program of the Cohn--Elkies type \cite{CohnElkies2003} over a dual cone. The third
+report \cite{Xu2026} describes three real-space credits from stability and local geometric
+inequalities, with four explicit geometric inputs from Musin and Tarasov
+\cite{MusinTarasov2012,MusinTarasov2015}, and an independent dual witness that gives a cost
+floor of $1.448091799880$ in the specified pure radial screening class; how these credits
+relate to the estimates used here is not examined. The crystalline factor $128$ of Sections~\ref{sec:reduce} and~\ref{sec:open} is a
+property of the combination of the two-point function $F$ used here with the pair-count bound
+\eqref{eq:tail}, and not of the representation \eqref{eq:thmF}; whether other two-point methods
+meet a comparable factor is not decided here.
 
 In the related exchange-only problem a different constant appears, and there the gap is
 now nearly closed: Ye Li \cite{YeLi2026b} proves
@@ -162,41 +211,46 @@ the main result because it is the statement we can prove.
 The remaining gap between $c_*$ and the value of $E_{\rm Coul}$ for the bcc crystal is a
 factor $269$, of which $128$ is the crystalline part: our two-point bound reaches only
 $1/128$ of the pair sum of the crystal. We prove three negative results that close off
-directions of improvement.
+directions of improvement. Each of the three is scoped to the estimate it names, and none of
+them excludes a route that does not use that estimate.
 
 First (Proposition~\ref{prop:turan}), the tail bound \eqref{eq:tail} is the infimum at
-every scale: there is an explicit $\varepsilon$-dimer family with
+every scale among the configurations whose shortest nonzero period is at least $2t_0$:
+there is an explicit dimer family with
 $P_n(t_0)/N_n\to 1-\theta t_0^{-3}$ as the dimer length $\rho_n=t_0\delta_n/2$ tends to
 zero.
-Consequently no pointwise improvement of \eqref{eq:tail} is possible, and the corresponding
-relaxation is already optimal.
+Consequently no pointwise improvement of \eqref{eq:tail} is possible within that class,
+and the corresponding relaxation is already optimal.
 
 Second (Remark~\ref{prop:diag}), the scale-space diagonal-term route yields at most
 $3.04\times10^{-9}$, which is $3\times10^{-4}$ times $c_*$.
 
-Third (Proposition~\ref{prop:bathtub}), a volume-only bound on the gap side is capped: even
-if the gap-volume bound were improved to the crystal values, the bathtub principle
-would give at most $+0.67\,c_*$ (fcc: $+0.57\,c_*$). Thus any substantial improvement must
-come from a bound on the depth profile of the gap, or from the crystalline part.
+Third (Propositions~\ref{prop:voronoi} and~\ref{prop:bathtub}), the volume route is capped:
+the Voronoi-cell volume bridge of Proposition~\ref{prop:voronoi} gives no unconditional
+improvement, since $\beta_i\equiv1$ is realized by the sc, bcc and fcc lattices at density
+$1$, and even if the gap-volume bound were improved to the crystal values, the bathtub
+principle would give at most $+0.67\,c_*$ (fcc: $+0.57\,c_*$). Thus any substantial
+improvement must come from a bound on the depth profile of the gap, or from the crystalline
+part.
 
 For the crystalline part we prove a reduction theorem (Theorem~\ref{thm:reduce}): for a
 maximal $2t_0$-separated subset $S$ of the configuration, let
 \begin{equation}
-c(S)=\min_{x\in S}\ \min_{v\in S^2}\ \max\big\{\cos\angle(v,y-x):\ y\in S\setminus\{x\},\ |y-x|\le d_S(1+\eta)\big\}
+\kappa(S)=\min_{x\in S}\ \min_{v\in S^2}\ \max\big\{\cos\angle(v,y-x):\ y\in S\setminus\{x\},\ |y-x|\le d_S(1+\eta)\big\}
 \label{eq:cS}
 \end{equation}
 be its directional covering constant. Then
 \begin{equation}
 \frac{1}{N}\sum_{i<j}F(h_{ij})\ \ge\
-\big(1-\theta t_0^{-3}(1+\delta)^{-3}\big)\,\Phi(t_0,\delta;c,\eta),
+\big(1-\theta t_0^{-3}(1+\delta)^{-3}\big)\,\Phi_{\rm c}(t_0,\delta;\kappa,\eta),
 \label{eq:reduce}
 \end{equation}
-with $\Phi$ explicit. For an ideal fcc packing $c=1/\sqrt2$ and the right-hand side,
+with $\Phi_{\rm c}$ explicit. For an ideal fcc packing $\kappa=1/\sqrt2$ and the right-hand side,
 maximized over $(t_0,\delta)$ with $\delta\le0.72$, is $110\,c_*$; for a simple cubic
-packing $c=1/\sqrt3$ it is $12\,c_*$; if one also minimizes over $(\delta,c)$ it is
+packing $\kappa=1/\sqrt3$ it is $12\,c_*$; if one also minimizes over $(\delta,\kappa)$ it is
 $0.43\,c_*$, which is worse than the linear-programming bound. Thus a
-lower bound $c(S)\gtrsim0.72$, together with a control of $\delta$, would suffice for the
-crystalline factor; the ideal fcc value $1/\sqrt2$ reaches $86\%$ of it. The converse is
+lower bound $\kappa(S)\gtrsim0.72$, together with a control of $\delta$, would suffice for the
+crystalline factor $128$; the ideal fcc value $1/\sqrt2$ reaches $86\%$ of that factor. The converse is
 not proved.
 We also exhibit a body-centred-cubic counterexample (Proposition~\ref{prop:bcc}) showing
 that a stability hypothesis must cover separated sets that are far from optimal.

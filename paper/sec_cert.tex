@@ -12,8 +12,11 @@ be the number of unordered pairs with $h_{ij}=|x_i-x_j|/2<t$.
 
 \begin{proposition}[Tur\'an--Hales tail bound]
 \label{prop:tail}
-For every configuration $X$ at density $1$ and every
-$t\in[\theta^{1/3},1]$,
+Let $X$ be a configuration at density $1$ in a periodic box with lattice of periods
+$\mathcal L$, and let
+$\ell_{\min}=\min_{\lambda\in\mathcal L\setminus\{0\}}|\lambda|$
+be the length of its shortest nonzero period. For every $t\in[\theta^{1/3},1]$ with
+$2t\le\ell_{\min}$,
 \begin{equation}
 P(t)\ \ge\ N\big(1-\theta t^{-3}\big),
 \qquad \theta=\frac{\pi}{\sqrt{18}} .
@@ -23,8 +26,12 @@ P(t)\ \ge\ N\big(1-\theta t^{-3}\big),
 
 \begin{proof}
 Let $G_t$ be the graph on $X$ whose edges are the pairs with $|x_i-x_j|<2t$. An
-independent set of $G_t$ is a set of points whose mutual distances are at least $2t$, so
-the balls of radius $t$ centred at them are pairwise disjoint. By Hales' theorem
+independent set $S$ of $G_t$ is a set of points whose mutual minimal-image distances are
+at least $2t$. The balls of radius $t$ centred at the points of $S$ and at their periodic
+images are then pairwise disjoint: for two distinct points of $S$ this follows from the
+minimal-image distance, and for two images of one and the same point from
+$|\lambda|\ge\ell_{\min}\ge2t$. The periodic family is therefore a packing of balls of
+radius $t$ in $\R^3$. By Hales' theorem
 \cite{Hales2005} the density of such a packing is at most $\theta=\pi/\sqrt{18}$, hence
 \[
 \alpha(G_t)\,V_t\ \le\ \theta|\Lambda|=\theta N V_1,
@@ -32,22 +39,25 @@ the balls of radius $t$ centred at them are pairwise disjoint. By Hales' theorem
 \alpha(G_t)\ \le\ \theta N t^{-3}=:\alpha_{\max}.
 \]
 A graph on $N$ vertices with independence number at most $\alpha$ has at least
-$N-\alpha$ edges whenever $N\le 2\alpha$: the minimum is attained by the disjoint union
-of $N-\alpha$ edges and $2\alpha-N$ isolated vertices. Since $t\le 1$ implies
+$N-\alpha$ edges whenever $N\le 2\alpha$ \cite{Turan1941}: the minimum is attained by the
+disjoint union of $N-\alpha$ edges and $2\alpha-N$ isolated vertices. Since $t\le 1$ implies
 $\alpha_{\max}\ge\theta N>N/2$, the hypothesis holds, and the number of edges of $G_t$,
 which is $P(t)$, satisfies
 \[
 P(t)\ \ge\ N-\alpha_{\max}=N\big(1-\theta t^{-3}\big).
 \]
-The same argument gives \eqref{eq:tail2} for every $t$ with $\theta t^{-3}\ge1/2$, that is for
-$t\le(2\theta)^{1/3}=1.13985\ldots$. The upper limit $1+r$ in \eqref{eq:Phi} is therefore covered
-for $r\le(2\theta)^{1/3}-1=0.13985\ldots$, which includes $r_0=3.2851\times10^{-3}$ and every
-$r$ at which $\Phi$ is used as a lower bound in Remark~\ref{prop:diag}.
+The same argument gives \eqref{eq:tail2} for every $t$ with $\theta t^{-3}\ge1/2$ and
+$2t\le\ell_{\min}$. If $\ell_{\min}\ge2(2\theta)^{1/3}=2.27970\ldots$, the range extends
+to $t\le(2\theta)^{1/3}=1.13985\ldots$. The diagonal-term bound of Section~\ref{sec:negative},
+which integrates the tail bound up to $1+r$, is then available for
+$r\le(2\theta)^{1/3}-1=0.13985\ldots$, and this includes every radius at which that bound is
+used there ($r<3.3\times10^{-3}$). For a
+cubic box of side $(NV_1)^{1/3}$ this holds as soon as $N\ge3$.
 \end{proof}
 
 \begin{corollary}
 \label{cor:LP}
-For every configuration $X$ at density $1$,
+For every configuration $X$ at density $1$ in a periodic box with $\ell_{\min}\ge2$,
 \begin{equation}
 E_{\rm Coul}\big(\rho_0(n-1)\big)
 \ \ge\ c_*N,
@@ -66,7 +76,7 @@ By Theorem~\ref{thm:pair} and the layer-cake representation,
 \]
 where $B(t)=N(1-\theta t^{-3})_+$ is the right-hand side of \eqref{eq:tail2}; we used
 $F(1)=0$, $P\ge B$ and $-F'\ge 0$. The function $F$ is $C^1$ in $h$: for fixed $z$ the integrand in
-\eqref{eq:Psi} is $C^1$ in $h$ because $x\mapsto x_+^2$ is $C^1$, and its derivative is
+\eqref{eq:Omega} is $C^1$ in $h$ because $x\mapsto x_+^2$ is $C^1$, and its derivative is
 dominated by an integrable function, so differentiation under the integral sign is
 legitimate; the Stieltjes integration by parts then follows. The last integral equals
 $N\int_{\theta^{1/3}}^1 F(t)\,3\theta t^{-4}\,dt$.
@@ -101,7 +111,7 @@ contained in $D_h$ put
 \begin{equation}
 m=f\big(\bar\alpha_k(\rho_{1,\mathrm{hi}}),\bar\alpha_k(\rho_{2,\mathrm{hi}})\big),
 \qquad
-A_i=\frac{1}{M}\sum_{j=1}^M
+\bar A_i=\frac{1}{M}\sum_{j=1}^M
 \bar\alpha_k\Big(\rho_{i,\mathrm{lo}}+\frac{je}{M}\Big),
 \label{eq:Am}
 \end{equation}
@@ -116,14 +126,14 @@ f\big(\bar\alpha_k(\rho_1),\bar\alpha_k(\rho_2)\big),
 f\big(\bar\alpha_k(\rho_1),\bar\alpha_k(\rho_2)\big)\,d\rho_1d\rho_2
 &\ \ge\
 e^2\Big[m\,\rho_{1c}\rho_{2c}
-+\big(f(A_1,A_2)-m\big)\rho_{1,\mathrm{lo}}\rho_{2,\mathrm{lo}}\Big].
++\big(f(\bar A_1,\bar A_2)-m\big)\rho_{1,\mathrm{lo}}\rho_{2,\mathrm{lo}}\Big].
 \label{eq:J2}
 \end{align}
 Consequently, with a partition $0=r_0<r_1<\dots<r_K=R_{\max}$ put
 \begin{align}
 F_{\rm cert}(h)=\frac{1}{2h}\sum_{k=0}^{K-1}\frac{r_{k+1}^2-r_k^2}{2}
 \Bigg[&\sum_{\text{cells}\subset D_h}e^2\Big(m\,\rho_{1c}\rho_{2c}
-+\big(f(A_1,A_2)-m\big)\rho_{1,\mathrm{lo}}\rho_{2,\mathrm{lo}}\Big)
++\big(f(\bar A_1,\bar A_2)-m\big)\rho_{1,\mathrm{lo}}\rho_{2,\mathrm{lo}}\Big)
 \label{eq:Fcertdef}\\
 &+\sum_{\substack{\text{boundary subcells}\\\subset D_h}}
 \Big(\frac{e}{M_b}\Big)^2 m_S\,\rho_{1c}\rho_{2c}\Bigg],
@@ -157,10 +167,10 @@ and $m=\min_{\text{cell}}g$. Then
 m\,\rho_{1c}\rho_{2c}e^2
 +\rho_{1,\mathrm{lo}}\rho_{2,\mathrm{lo}}\iint(g-m).
 \]
-Since $\bar\alpha_k$ is decreasing, $A_i$ is a right-endpoint Riemann sum and therefore a
+Since $\bar\alpha_k$ is decreasing, $\bar A_i$ is a right-endpoint Riemann sum and therefore a
 lower bound for the cell average of $\bar\alpha_k$; Jensen's inequality gives
-$e^{-2}\iint g\ge f(A_1,A_2)$, and $A_i\ge\bar\alpha_k(\rho_{i,\mathrm{hi}})$ gives
-$f(A_1,A_2)\ge m$. This proves \eqref{eq:J2}.
+$e^{-2}\iint g\ge f(\bar A_1,\bar A_2)$, and $\bar A_i\ge\bar\alpha_k(\rho_{i,\mathrm{hi}})$ gives
+$f(\bar A_1,\bar A_2)\ge m$. This proves \eqref{eq:J2}.
 
 Finally, $F$ is decreasing by Theorem~\ref{thm:pair}, so the outer integral in
 \eqref{eq:cstar0} is bounded below by the right-endpoint Riemann sum in \eqref{eq:cert}.
@@ -200,9 +210,10 @@ $800$ & $1.0304\times10^{-5}$ & $1.6610\times10^{-5}$ & $1.4507761486877$ & Hale
 The differences decrease by a factor close to $2$ at each doubling, so the remaining
 $t$-discretization error is approximately $2.7\times10^{-8}$, that is, $0.27\%$. Halving
 the grid spacing to $e=0.0015$ increases the value by $0.36\%$, consistent with
-an $O(e)$ boundary loss of $0.70\%$ at $e=0.003$. The non-rigorous midpoint estimate at the
-finer spacing $e=0.0015$ is $1.041\times10^{-5}$, and the double-precision value is
-$99.1\%$ of the midpoint estimate $1.0395\times10^{-5}$ at $e=0.003$.
+an $O(e)$ boundary loss of $0.70\%$ at $e=0.003$. The non-rigorous midpoint estimate, which
+evaluates the two-point integral at the cell centres and the scale and $t$ integrals by the
+trapezoid rule at $n_h=50$, is $1.0395\times10^{-5}$ at $e=0.003$ and $1.041\times10^{-5}$ at
+$e=0.0015$; the double-precision value is $99.1\%$ of the former.
 
 The certification was checked against direct numerical integration: the closed form
 \eqref{eq:J} agrees with quadrature to a relative error of at most $9.2\times10^{-10}$;
@@ -222,12 +233,13 @@ packing bound & $\theta$ & $c_*$ & $\delta_R$ & $C_0-\delta_R$\\
 \midrule
 Hales \cite{Hales2005} & $\pi/\sqrt{18}$ & $1.0304\times10^{-5}$ & $1.6610\times10^{-5}$ & $1.4507761486877$\\
 Blichfeldt \cite{Blichfeldt1929} & $5/(4\sqrt2)$ & $2.2486\times10^{-7}$ & $3.6248\times10^{-7}$ & $1.4507923961359$\\
-Lemma S12 of \cite{Palsson2026} & $25/27$ & $2.8415\times10^{-8}$ & $4.5805\times10^{-8}$ & $1.4507927128101$\\
+Lemmas S12/S14 of \cite{Palsson2026} & $25/27$ & $2.8415\times10^{-8}$ & $4.5805\times10^{-8}$ & $1.4507927128101$\\
 \bottomrule
 \end{tabular}
 \end{center}
 The Hales row is the $n_h=800$ value; the two weaker packing constants are evaluated at
-$n_h=50$.
+$n_h=50$. The bound of Rogers \cite{Rogers1958} lies between Hales' and Blichfeldt's and is
+not used here.
 
 \begin{remark}[arithmetic]
 \label{rem:arith}

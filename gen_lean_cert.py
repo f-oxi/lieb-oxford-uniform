@@ -66,6 +66,12 @@ def main():
     assert fracs["dRLo"] >= DR_CLAIM, "deltaR claim not certified"
     assert fracs["boundHi"] <= BOUND_CLAIM, "bound claim not certified"
 
+    # bound_from_claims 的右端 = (BOUND_CLAIM + DR_CLAIM) * 10^16, 精确整数;
+    # 旧版把 DR_CLAIM 的量纲错放大了 1000 倍 (写成 BOUND_CLAIM + 1000*DR_CLAIM), 定理仍为真但与注释不符.
+    sum_claims = (BOUND_CLAIM + DR_CLAIM) * 10 ** 16
+    assert sum_claims.denominator == 1, sum_claims
+    assert fracs["C0Hi"] <= BOUND_CLAIM + DR_CLAIM, "C0Hi exceeds bound claim + deltaR claim"
+
     L = []
     A = L.append
     A("/-")
@@ -194,7 +200,8 @@ def main():
     A("theorem deltaR_claim : 145191794557 * S <= dRLo * 10000000000000000 := by decide")
     A("")
     A("/-- C0 - delta_R <= C0Hi - 1.45191794557e-05 <= 1.45077823943537. -/")
-    A("theorem bound_from_claims : C0Hi * 10000000000000000 <= S * 14652974188910700 := by decide")
+    A("theorem bound_from_claims : C0Hi * 10000000000000000 <= S * %d := by decide"
+      % int(sum_claims))
     A("")
     A("/-- The interval value C0 - delta_R <= 1.45077823943537 = 145077823943537 / 10^14. -/")
     A("theorem bound_claim : boundHi * 100000000000000 <= 145077823943537 * S := by decide")

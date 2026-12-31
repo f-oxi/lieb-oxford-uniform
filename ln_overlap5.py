@@ -340,11 +340,11 @@ if __name__ == "__main__":
 
     print()
     print("="*78)
-    print("D. 新常数 c_* (定理 J: r-Jensen + ρ-Jensen + 边界子格, 严格)")
+    print("D. 新常数 c_* (定理 J: r-Jensen + ρ-Jensen + 边界子格; 不等式链严格, 浮点求值未认证)")
     print("   c_* = Σ_k F_cert(t_{k+1}) θ (t_k^{-3} - t_{k+1}^{-3});  F 递减 => 下 Riemann 和, 严格")
     print("   t-网格嵌套: 一次算 npt+1 个点, 即可读出 nh = npt/8, npt/4, npt/2, npt 的下和")
     print("   %-10s %-14s %-8s %-6s %-4s %-6s %13s %13s %19s" % (
-        "theta", "来源", "e", "nbins", "Mb", "nh", "c_* 严格", "delta_R", "C_LO <="))
+        "theta", "来源", "e", "nbins", "Mb", "nh", "c_* 双精度", "delta_R", "C_LO <="))
     best = None
     with Pool(2) as pool:
         for (e, nb, Mb, npt) in ((0.003, 100, 16, 400), (0.0015, 100, 16, 200)):
@@ -372,12 +372,12 @@ if __name__ == "__main__":
     print()
     print("="*78)
     print("E. 汇总 (Hales θ = π/√18)")
-    print("   ln_overlap3 端点最小严格界 (依赖 rΨ 二维单峰, 仅数值核实): c_* = 8.2531e-06")
+    print("   ln_overlap3 端点最小下界 (依赖 rΨ 二维单峰, 仅数值核实, 未认证): c_* = 8.2531e-06")
     print("   ln_overlap3 估计 (中点 + 梯形, 非严格):                    c_* = 1.0395e-05")
-    print("   本脚本 定理 J 严格界 (只依赖 f 凸 + α_r 关于 ρ 递减 + 闭式 I):")
+    print("   本脚本 定理 J 的双精度值 (不等式链只依赖 f 凸 + α_r 关于 ρ 递减 + 闭式 I; 浮点求值未认证):")
     print("       c_* = %.4e  (e=%.4f, nbins=%d, Mb=%d, nh=%d)" % (best[0], best[1], best[2], best[3], best[4]))
-    print("   新严格界 / 旧严格界 = %.4f" % (best[0]/8.2531e-6))
-    print("   新严格界 / 旧估计   = %.4f" % (best[0]/1.0395e-5))
+    print("   新值 / 旧端点下界 = %.4f" % (best[0]/8.2531e-6))
+    print("   新值 / 旧估计   = %.4f" % (best[0]/1.0395e-5))
     print("   delta_R = c_*/c0 = %.4e   =>  C_LO <= %.13f" % (best[0]/c0, C0 - best[0]/c0))
     print("   旧:      delta_R = 1.3304e-05  =>  C_LO <= 1.4507794547420")
     print("   战略上限 delta_R <= 4.46e-3, 还差 %.2e 倍" % (4.46e-3/(best[0]/c0)))

@@ -41,7 +41,7 @@ holds, because $\int_{\R^3} \mathbf 1_{B_r(z)}(x)\mathbf 1_{B_r(z)}(y)\,dz$ is t
 of the lens $B_r(x)\cap B_r(y)$, namely
 $\frac{4\pi}{3}r^3-\pi|x-y|r^2+\frac{\pi}{12}|x-y|^3$ for $2r\ge |x-y|$, and the integral
 over $r$ evaluates to $1/|x-y|$. Substituting \eqref{eq:sphere} into
-$E_{\rm Coul}=\frac12\iint \rho_0^2 m(x)m(y)/|x-y|$ with $m=n-1$, and using
+$E_{\rm Coul}=\frac12\iint \rho_0^2 m(x)m(y)/|x-y|$ with $m=n-1$, so that $\rho_0m$ is the excess occupation, and using
 \[
 \int_{B_r(z)} m
 =V_r\big(n_r(z)-1\big),
@@ -66,9 +66,9 @@ converges because $|k|\ge2\pi/L$ for $k\ne0$ and $m\in L^2(\Lambda)$.
 Since $\alpha_r(\rho)\le \min(1,r^{-3})$, we have $\alpha_r(\rho_1)+\alpha_r(\rho_2)<1$
 for $r>2^{1/3}$, so the two-point integrand
 $\big(\alpha_r(\rho_1)+\alpha_r(\rho_2)-1\big)_+^2$ vanishes for
-$r>R_{\max}:=2^{1/3}=1.2599\ldots$. The full integrand $(n_r-1)^2$ in
-\eqref{eq:scale2} is not supported in $0<r\le R_{\max}$; what is used below is only the
-inequality $\int_0^\infty\ge\int_0^{R_{\max}}$, the omitted tail being nonnegative.
+$r>R_{\max}:=2^{1/3}=1.2599\ldots$. The scale integral in the two-point bound below therefore
+runs over $0<r\le R_{\max}$ only; the remaining part $\int_{R_{\max}}^\infty$ of
+\eqref{eq:scale2} is nonnegative and is simply dropped.
 
 \subsection{A pointwise convexity lemma}
 
@@ -107,9 +107,9 @@ for $k\ge 1$, while for $k=0$ both sides vanish. This proves \eqref{eq:lemP}.
 
 Let $x_1,x_2$ be at distance $2h$ and define
 \begin{equation}
-\Psi(r,h)=\int_{\R^3}
+\Omega(r,h)=\int_{\R^3}
 \Big(\alpha_r\big(|z-x_1|\big)+\alpha_r\big(|z-x_2|\big)-1\Big)_+^2\,dz .
-\label{eq:Psi}
+\label{eq:Omega}
 \end{equation}
 In two-polar coordinates $\rho_1=|z-x_1|$, $\rho_2=|z-x_2|$,
 \begin{equation}
@@ -120,10 +120,10 @@ D_h=\big\{(\rho_1,\rho_2):\ |\rho_1-\rho_2|\le 2h\le \rho_1+\rho_2\big\},
 \end{equation}
 so that
 \begin{equation}
-\Psi(r,h)=\frac{\pi}{h}
+\Omega(r,h)=\frac{\pi}{h}
 \iint_{D_h}\rho_1\rho_2
 \Big(\alpha_r(\rho_1)+\alpha_r(\rho_2)-1\Big)_+^2\,d\rho_1\,d\rho_2 .
-\label{eq:Psi2}
+\label{eq:Omega2}
 \end{equation}
 
 \begin{theorem}[two-point bound]
@@ -133,7 +133,7 @@ For every configuration $X$ at density $1$,
 E_{\rm Coul}\big(\rho_0(n-1)\big)
 \ \ge\ \sum_{i<j}F(h_{ij}),
 \qquad
-F(h)=\frac{1}{2\pi}\int_0^{R_{\max}} r\,\Psi(r,h)\,dr .
+F(h)=\frac{1}{2\pi}\int_0^{R_{\max}} r\,\Omega(r,h)\,dr .
 \label{eq:Fdef}
 \end{equation}
 The function $F$ is nonnegative, decreasing in $h$, and vanishes for $h\ge 1$.
@@ -155,12 +155,12 @@ over $z\in\Lambda$ and substituting $w=z-\lambda$, the translates
 $\Lambda-\lambda$, $\lambda\in\mathcal L$, tile $\R^3$, and therefore
 \[
 \int_\Lambda\big(n_r(z)-1\big)^2\,dz
-\ \ge\ \sum_{i<j}\sum_{\nu\in\mathcal L}\Psi\big(r,h_{ij,\nu}\big)
-\ \ge\ \sum_{i<j}\Psi(r,h_{ij}),
+\ \ge\ \sum_{i<j}\sum_{\nu\in\mathcal L}\Omega\big(r,h_{ij,\nu}\big)
+\ \ge\ \sum_{i<j}\Omega(r,h_{ij}),
 \]
-where $\Psi$ is the $\R^3$ integral \eqref{eq:Psi}, $h_{ij,\nu}=|x_i-x_j-\nu|/2$ and
+where $\Omega$ is the $\R^3$ integral \eqref{eq:Omega}, $h_{ij,\nu}=|x_i-x_j-\nu|/2$ and
 $h_{ij}=\min_\nu h_{ij,\nu}$ is the minimal-image half-distance; the last step keeps
-the nearest image, using $\Psi\ge0$. Integrating over $r$ and using \eqref{eq:scale2}
+the nearest image, using $\Omega\ge0$. Integrating over $r$ and using \eqref{eq:scale2}
 together with $\int_0^\infty\ge\int_0^{R_{\max}}$ gives \eqref{eq:Fdef}.
 
 For the monotonicity, write $f_r(z)=\alpha_r(|z|)$, which is radially decreasing, and put
@@ -173,12 +173,12 @@ $\{(a,b)\in[0,u]\times[0,v]:a+b>1\}$ equals $(u+v-1)_+^2/2$, and therefore
 \]
 Since $\{f_r>a\}=B_{R(a)}$ is a ball or empty for every $a\in[0,1)$, Fubini's theorem gives
 \[
-\Psi(r,h)
+\Omega(r,h)
 =2\int_0^1\!\!\int_0^1\mathbf 1_{a+b>1}\,
 \big|B_{R(a)}\cap B_{R(b)}(d)\big|\,da\,db .
 \]
 The volume of the intersection of two balls of fixed radii is decreasing in the distance
-between their centres, so $\Psi(r,h)$ is decreasing in $h$, and so is $F$.
+between their centres, so $\Omega(r,h)$ is decreasing in $h$, and so is $F$.
 Finally, $F(h)=0$ for $h\ge 1$, because the two unit balls are then disjoint, so the lenses
 $B_r(z)\cap B_1(x_1)$ and $B_r(z)\cap B_1(x_2)$ are disjoint subsets of $B_r(z)$ and hence
 $\alpha_r(|z-x_1|)+\alpha_r(|z-x_2|)\le 1$.
@@ -188,7 +188,7 @@ $\alpha_r(|z-x_1|)+\alpha_r(|z-x_2|)\le 1$.
 \label{rem:crude}
 For $h\le \frac12$ the ball $B_r(z)$ lies in $B_1(x_1)\cap B_1(x_2)$ whenever
 $|z-x_1|\le 1-r-2h$, so $\alpha_r(|z-x_1|)=\alpha_r(|z-x_2|)=1$ there and
-$\Psi(r,h)\ge \frac{4\pi}{3}(1-r-2h)^3$. Therefore
+$\Omega(r,h)\ge \frac{4\pi}{3}(1-r-2h)^3$. Therefore
 \begin{equation}
 F(h)\ \ge\ \frac{2}{3}\int_0^{1-2h}r(1-2h-r)^3\,dr
 =\frac{(1-2h)^5}{30},

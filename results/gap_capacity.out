@@ -1,0 +1,71 @@
+=== 1. lattices: gap volume, cap formula, ball estimate, layer cake ===
+-- bcc: a=2.0309826 h_face=0.8794413 caps=8  N=2
+   gap fraction measured = 0.083519   cap formula = 0.083702   diff = -1.83e-04
+   R_gap/N = 3.063957e-04   delta_R = R_gap/(N*c) = 4.939075e-04
+   deepest grid hole: depth r0 = 0.12474 at [1.0076 2.023  0.5157]
+   ball r=0.0499: int|grad W|^2 = 1.029846e-06   (4pi/5)r^5 = 7.773705e-07   ratio = 1.3248
+   ball r=0.0873: int|grad W|^2 = 1.901741e-05   (4pi/5)r^5 = 1.275905e-05   ratio = 1.4905
+   ball r=0.1247: int|grad W|^2 = 1.016380e-04   (4pi/5)r^5 = 7.591509e-05   ratio = 1.3388
+   layer cake r=0.01: |G_r|=0.57831 (6.903% of V)  bound=3.4515e-06  R_gap=6.1279e-04  ok=True
+   layer cake r=0.03: |G_r|=0.34668 (4.138% of V)  bound=1.8622e-05  R_gap=6.1279e-04  ok=True
+   layer cake r=0.05: |G_r|=0.17641 (2.106% of V)  bound=2.6321e-05  R_gap=6.1279e-04  ok=True
+   layer cake r=0.08: |G_r|=0.03797 (0.453% of V)  bound=1.4502e-05  R_gap=6.1279e-04  ok=True
+   cap bound sum_i cap(h_i)/V = 0.010463  (h_i=0.879441)
+-- fcc: a=2.5588777 h_face=0.9046999 caps=12  N=4
+   gap fraction measured = 0.079269   cap formula = 0.079142   diff = +1.27e-04
+   R_gap/N = 7.811694e-04   delta_R = R_gap/(N*c) = 1.259239e-03
+   deepest grid hole: depth r0 = 0.26952 at [0.01   0.01   1.2694]
+   ball r=0.1078: int|grad W|^2 = 4.148056e-05   (4pi/5)r^5 = 3.660248e-05   ratio = 1.1333
+   ball r=0.1887: int|grad W|^2 = 6.284535e-04   (4pi/5)r^5 = 6.007596e-04   ratio = 1.0461
+   ball r=0.2695: int|grad W|^2 = 3.669883e-03   (4pi/5)r^5 = 3.574461e-03   ratio = 1.0267
+   layer cake r=0.01: |G_r|=1.14026 (6.805% of V)  bound=6.8054e-06  R_gap=3.1247e-03  ok=True
+   layer cake r=0.03: |G_r|=0.79102 (4.721% of V)  bound=4.2490e-05  R_gap=3.1247e-03  ok=True
+   layer cake r=0.05: |G_r|=0.55632 (3.320% of V)  bound=8.3008e-05  R_gap=3.1247e-03  ok=True
+   layer cake r=0.08: |G_r|=0.32495 (1.939% of V)  bound=1.2412e-04  R_gap=3.1247e-03  ok=True
+   cap bound sum_i cap(h_i)/V = 0.006595  (h_i=0.904700)
+-- sc: a=1.6119920 h_face=0.8059960 caps=6  N=1
+   gap fraction measured = 0.158260   cap formula = 0.158416   diff = -1.56e-04
+   R_gap/N = 3.252242e-03   delta_R = R_gap/(N*c) = 5.242588e-03
+   deepest grid hole: depth r0 = 0.38512 at [0.7997 0.7997 0.7997]
+   ball r=0.1540: int|grad W|^2 = 2.210921e-04   (4pi/5)r^5 = 2.180306e-04   ratio = 1.0140
+   ball r=0.2696: int|grad W|^2 = 3.620806e-03   (4pi/5)r^5 = 3.578556e-03   ratio = 1.0118
+   ball r=0.3851: int|grad W|^2 = 2.190588e-02   (4pi/5)r^5 = 2.129205e-02   ratio = 1.0288
+   layer cake r=0.01: |G_r|=0.61230 (14.618% of V)  bound=3.6544e-06  R_gap=3.2522e-03  ok=True
+   layer cake r=0.03: |G_r|=0.51511 (12.297% of V)  bound=2.7669e-05  R_gap=3.2522e-03  ok=True
+   layer cake r=0.05: |G_r|=0.42661 (10.184% of V)  bound=6.3653e-05  R_gap=3.2522e-03  ok=True
+   layer cake r=0.08: |G_r|=0.31085 (7.421% of V)  bound=1.1874e-04  R_gap=3.2522e-03  ok=True
+   cap bound sum_i cap(h_i)/V = 0.026403  (h_i=0.805996)
+
+=== 2. torsion identity: int_G|grad W|^2 = int_G|grad W0|^2 + int_G|grad h|^2 (bcc) ===
+   interior points 11040, deep interior points 960
+   Lap W  on deep interior: mean 3.00544  (exact 3)
+   Lap h  on deep interior: mean +0.00544  max|.| 0.0147  (exact 0)
+   int|grad W|^2  = 5.158900e-03
+   int|grad W0|^2 = 2.804261e-03   (torsion bound, 3*T_3(G))
+   int|grad h|^2  = 1.870840e-03
+   cross term     = +2.419e-04   (exact 0)
+   EW-(EW0+Eh)    = +4.838e-04   ratio EW/EW0 = 1.8397
+   (1/8pi)*EW0 = 1.115780e-04  vs R_gap(N=2) = 6.154909e-04
+
+=== 3. packing-tail bound  gamma >= Gamma(theta)  (deterministic, one cap per site) ===
+   theta=0.740480: Gamma(closed form)=+6.333741e-04   Gamma(LP)=+6.528681e-04
+   theta=0.884000: Gamma(closed form)=+4.846806e-05   Gamma(LP)=+5.211001e-05
+   theta=0.925926: Gamma(closed form)=+1.210769e-05   Gamma(LP)=+1.361907e-05
+   theta_crit (Gamma=0) = 0.990000   (Kepler pi/sqrt(18) < theta_crit: yes)
+
+=== 4. Blichfeldt machinery at u=1: mean excess occupation = expected gap fraction ===
+   eps=0.002  beta=0.004008  ell=0.0009  a=0.995
+   c_BL = (3/2)^3 (1+beta)^7/(ell^3 (1-beta)^3) = 4.818801e+09
+   (2/25)/c_BL = 1.660164e-11   = lower bound on <(K_1-1)_+> = E[|G|]/V
+   1/ell^3 = 1.3717e+09  (the loss factor; ell <= 1-beta-a = 0.000992)
+
+=== 5. i.i.d. uniform configurations: layer-cake bound sanity check ===
+   N=200  box side=9.4270  grid 80^3  h=0.1178  samples=4
+   measured  E[|G|]/V   = 0.36212   (exact (1-1/N)^N = 0.36696)
+   measured  E[R_gap]/N = 1.230654e-01
+   r=0.1000: E[|G_r|]/V meas=0.25703 exact=0.26304   bound (1/4)r^2 e^-(1+r)^3 = 6.576003e-04   ok=True
+   r=0.2000: E[|G_r|]/V meas=0.17017 exact=0.17631   bound (1/4)r^2 e^-(1+r)^3 = 1.763106e-03   ok=True
+   r=0.3000: E[|G_r|]/V meas=0.10411 exact=0.10979   bound (1/4)r^2 e^-(1+r)^3 = 2.470348e-03   ok=True
+   r=0.3603: E[|G_r|]/V meas=0.07456 exact=0.07941   bound (1/4)r^2 e^-(1+r)^3 = 2.577267e-03   ok=True
+   r=0.5000: E[|G_r|]/V meas=0.03110 exact=0.03325   bound (1/4)r^2 e^-(1+r)^3 = 2.077916e-03   ok=True
+   optimised bound (r*=0.3603): (1/10) r^2 e^-(1+r)^3 = 2.618766e-03   -> delta_R >= 4.221430e-03  (i.i.d. only, NOT the paper setting)

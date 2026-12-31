@@ -25,7 +25,7 @@ v 是任意单位向量. 则 (最小像距离)
 
 真正的原因: 取到 (逼近) 尾界的构型**不是低能构型** —— 它的 c2 对全聚在 h = ρ/2 ≈ 0,
 而 F(h) >= (1-2h)^5/30, 故 E/N >= (c2/N)(1-2h)^5/30; 在 t0 = 1 时这给出
-E/N >= (1-θ)/30 = 8.65e-3, 是当前严格界 c_* = 1.03e-5 的 840 倍、bcc 晶体 E_Coul 的 3.1 倍.
+E/N >= (1-θ)/30 = 8.65e-3, 是当前双精度值 c_* = 1.03e-5（未认证）的 840 倍、bcc 晶体 E_Coul 的 3.1 倍.
 所以 89–127 倍差距是**结晶型困难** (低能构型的 P(t) 远大于尾界), 不是"带卫星的堆积密度"问题.
 """
 import time
@@ -36,7 +36,7 @@ import ln_overlap5 as L
 V1 = 4*np.pi/3
 THETA = np.pi/np.sqrt(18.0)
 T0MIN = THETA**(1.0/3.0)
-CSTAR = 1.030398e-5      # 当前最优严格界 (定理 J, ln_overlap5_final.py)
+CSTAR = 1.030398e-5      # 当前最优双精度值 (定理 J, ln_overlap5_final.py; 未认证, 认证下界见 rigorous_cert.py)
 BCC_EC = 2.769e-3        # bcc 晶体的 E_Coul(n-1) (= 战略上限 δ_R <= 4.46e-3 对应的 c)
 
 
@@ -259,7 +259,7 @@ if __name__ == "__main__":
         print("   %-8.4f %-8.4f %-10.2e %-12.5e %-12.5e %-12.5e %-10.0f %-10.2f" % (
             f["t0"], f["c2"]/f["N"], f["rho"]/2.0, Fd, Fnn, E, E/CSTAR, E/BCC_EC))
     print("   t0=1 时其余所有对 h>1 (F=0), 故 E/N = (c2/N)F(ρ/2) >= (1-θ)/30 = %.5e" % ((1 - THETA)/30))
-    print("   = 当前严格界 c_* = %.4e 的 %.0f 倍, = bcc 晶体 E_Coul = %.3e 的 %.2f 倍."
+    print("   = 当前双精度值 c_* = %.4e（未认证） 的 %.0f 倍, = bcc 晶体 E_Coul = %.3e 的 %.2f 倍."
           % (CSTAR, ((1 - THETA)/30)/CSTAR, BCC_EC, ((1 - THETA)/30)/BCC_EC))
 
     print()

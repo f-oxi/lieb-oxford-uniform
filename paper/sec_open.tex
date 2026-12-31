@@ -5,25 +5,28 @@ The strategic position of the present bound is as follows. The ratio between the
 $E_{\rm Coul}(\rho_0(n-1))$ for the bcc crystal, $2.769\times10^{-3}$ per particle, and
 our full-resolution value $c_*=1.0304\times10^{-5}$ is $269$. It decomposes as
 \begin{equation}
-269=128.43\ \text{(crystalline)}\times 2.092\ \text{(gap side)} .
+269=128.37\ \text{(crystalline)}\times 2.093\ \text{(gap side)} .
 \label{eq:gap269}
 \end{equation}
-The crystalline factor is the ratio of the bcc pair sum $4F(0.8794)=1.3234\times10^{-3}$
-to $c_*$; relative to the midpoint estimate $1.041\times10^{-5}$ at the finer spacing
-$e=0.0015$ it is $127.1$, so that a factor $1.01$ of the $269$ is the numerical
+The crystalline factor is the ratio of the bcc pair sum to $c_*$, evaluated with the
+certified lower bound $4F_{\rm cert}(0.8794)=1.3227\times10^{-3}$ for that pair sum,
+and the gap-side factor is the ratio of $E_{\rm Coul}$ for bcc to that pair sum,
+that is, the part of the energy that the two-point bound does not see. Relative to the
+midpoint estimate $1.041\times10^{-5}$ at the finer spacing
+$e=0.0015$ the crystalline factor is $127.1$, so that a factor $1.01$ of the $269$ is the numerical
 shortfall of the full-resolution value. The numerical factor is exhausted: the full-resolution value is
-$99.1\%$ of the non-rigorous midpoint estimate $1.0395\times10^{-5}$. A volume-only bound
+$99.1\%$ of the non-rigorous midpoint estimate $1.0395\times10^{-5}$ at $e=0.003$. A volume-only bound
 on the gap side is capped at $+0.67\,c_*$ by
 Proposition~\ref{prop:bathtub}. The crystalline factor is the subject of
 Theorem~\ref{thm:reduce}.
 
 \begin{enumerate}
-\item \emph{Directional covering constant.} Prove a lower bound for $c(S)$ in
+\item \emph{Directional covering constant.} Prove a lower bound for $\kappa(S)$ in
 Theorem~\ref{thm:reduce} that is valid for maximal $2t_0$-separated subsets of arbitrary
 configurations. The conversion table of Section~\ref{sec:reduce} gives the payoff:
-$c=0.75$ would give $200\,c_*$, $c=1/\sqrt2$ gives $110\,c_*$, $c=0.70$ would give
-$99.5\,c_*$, and $c=1/\sqrt3$ would give $12.2\,c_*$; the crystalline factor $128$ is
-reached at $c(S)\simeq0.718$ (with $\eta=0$), slightly above the ideal fcc value
+$\kappa=0.75$ would give $200\,c_*$, $\kappa=1/\sqrt2$ gives $110\,c_*$, $\kappa=0.70$ would give
+$99.4\,c_*$, and $\kappa=1/\sqrt3$ would give $12.2\,c_*$; the crystalline factor $128$ is
+reached at $\kappa(S)\simeq0.718$ (with $\eta=0$), slightly above the ideal fcc value
 $1/\sqrt2=0.7071$. Proposition~\ref{prop:bcc} shows that the hypothesis must cover
 separated sets of density far below $\theta$.
 
@@ -59,11 +62,16 @@ part (b) of Conjecture~\ref{conj:ext} is not immediate.
 \begin{remark}[known numerical deviations]
 \label{rem:deviations}
 The following deviations are known and are not corrected in the numbers quoted above.
-Grid evaluations of $R$ underestimate it by $6$--$7\%$, because $\nabla(V-p)$ jumps across
-cell boundaries. The trapezoidal rule in the scale variable and the $64^3$ grid used for the gap-side
-table produce an error of $1.4\%$ (bcc), $2.3\%$ (fcc) and $3.3\%$ (sc), and
-$\frac{1}{2\pi}\int r|G_r|\,dr$ differs from $\frac{1}{4\pi}M_G$ by $3.2\%$. The
-Delaunay decomposition of a lattice is degenerate, so the notion of a deep cell volume is
-not unique. None of these affects the constant $c_*$, which is computed by
+Grid evaluations of $R$ underestimate it by $5.1\%$ (sc), $5.6\%$ (bcc) and $6.1\%$ (fcc),
+because $\nabla(V-p)$ jumps across cell boundaries; these are the differences between the
+grid ratios of Remark~\ref{rem:strict} and the exact lattice values of $R$. The trapezoidal
+rule in the scale variable and the $64^3$ grid used for the gap-side table produce an error
+of $1.4\%$ (bcc), $2.3\%$ (fcc) and $3.3\%$ (sc), and
+$\frac{1}{2\pi}\int r|G_r|\,dr$ differs from $\frac{1}{4\pi}M_G$ by $3.2\%$ (bcc, smaller),
+$3.0\%$ (fcc, larger) and $0.1\%$ (sc, larger). The bcc hard gap of the table in
+Section~\ref{sec:gap} is the $128^3$ grid value $4.979\times10^{-5}$, which is $0.8\%$ below
+the value $5.02\times10^{-5}$ of Remark~\ref{rem:shape}, computed from the exact Voronoi
+cell. The Delaunay decomposition of a lattice is degenerate, so the notion of a deep cell
+volume is not unique. None of these affects the constant $c_*$, which is computed by
 Theorem~\ref{thm:J}.
 \end{remark}
